@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f0fdf4" rx="20"/>
+  <circle cx="200" cy="195" r="130" fill="white" stroke="#e5e7eb" stroke-width="2"/>
+  <!-- Pentagon patches -->
+  <polygon points="200,95 230,118 220,152 180,152 170,118" fill="#1e293b"/>
+  <polygon points="200,295 230,272 220,238 180,238 170,272" fill="#1e293b"/>
+  <polygon points="102,155 132,155 148,185 128,210 98,200" fill="#1e293b"/>
+  <polygon points="298,155 268,155 252,185 272,210 302,200" fill="#1e293b"/>
+  <polygon points="118,248 138,218 168,225 175,258 148,272" fill="#1e293b"/>
+  <polygon points="282,248 262,218 232,225 225,258 252,272" fill="#1e293b"/>
+  <!-- Seam lines -->
+  <path d="M200 95 L170 118 M200 95 L230 118" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <path d="M200 295 L170 272 M200 295 L230 272" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <path d="M102 155 L98 200 M102 155 L132 155" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <path d="M298 155 L302 200 M298 155 L268 155" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="200" y="375" font-family="Poppins,sans-serif" font-size="22" font-weight="700" fill="#14532d" text-anchor="middle">Premium Football</text>
+</svg>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Manage Orders{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="row g-4">
+    <div class="col-lg-2 col-md-3">{% include "admin/_sidebar.html" %}</div>
+    <div class="col-lg-10 col-md-9">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h4 class="fw-bold mb-0"><i class="bi bi-receipt me-2 text-primary"></i>Orders</h4>
+        <div class="d-flex gap-2 flex-wrap">
+          {% for s in ['','pending','confirmed','processing','shipped','delivered','cancelled'] %}
+          <a href="{{ url_for('admin.orders', status=s) }}" class="btn btn-sm {{ 'btn-primary' if status_filter == s else 'btn-outline-secondary' }} rounded-pill">
+            {{ s.capitalize() if s else 'All' }}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 align-middle small">
+            <thead class="table-light"><tr><th>Order #</th><th>Customer</th><th>Date</th><th>Total</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              {% for order in pagination.items %}
+              <tr>
+                <td class="fw-semibold font-monospace"><a href="{{ url_for('admin.order_detail', order_id=order.id) }}" class="text-primary">{{ order.order_number }}</a></td>
+                <td>{{ order.user.full_name }}<div class="text-muted" style="font-size:.7rem;">{{ order.user.email }}</div></td>
+                <td class="text-muted">{{ order.created_at.strftime('%b %d, %Y') }}</td>
+                <td class="fw-semibold">${{ "%.2f"|format(order.grand_total|float) }}</td>
+                <td><span class="badge bg-light text-dark border text-capitalize">{{ order.payment_method }}</span></td>
+                <td><span class="badge bg-{{ order.status_badge }}-subtle text-{{ order.status_badge }} text-capitalize">{{ order.status }}</span></td>
+                <td><a href="{{ url_for('admin.order_detail', order_id=order.id) }}" class="btn btn-sm btn-outline-primary rounded-pill">Manage</a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% if pagination.pages > 1 %}
+      <nav class="mt-3 d-flex justify-content-center">
+        <ul class="pagination pagination-sm">
+          {% for p in pagination.iter_pages() %}{% if p %}<li class="page-item {{ 'active' if p == pagination.page }}"><a class="page-link" href="{{ url_for('admin.orders', page=p, status=status_filter) }}">{{ p }}</a></li>{% endif %}{% endfor %}
+        </ul>
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

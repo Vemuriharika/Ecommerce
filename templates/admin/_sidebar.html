@@ -1,0 +1,32 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-2">
+    <div class="text-center p-2 mb-2">
+      <i class="bi bi-shield-lock-fill fs-2 text-primary"></i>
+      <div class="fw-bold small mt-1">Admin Panel</div>
+    </div>
+    <ul class="list-unstyled nav flex-column gap-1">
+      {% macro alink(ep, icon, label) %}
+      <li>
+        <a href="{{ url_for(ep) }}"
+           class="nav-link rounded-3 d-flex align-items-center gap-2 px-2 py-2 small {{ 'active bg-primary text-white' if request.endpoint == ep else 'text-dark' }}">
+          <i class="bi {{ icon }}"></i><span>{{ label }}</span>
+        </a>
+      </li>
+      {% endmacro %}
+      {{ alink('admin.dashboard',  'bi-speedometer2', 'Dashboard') }}
+      {{ alink('admin.products',   'bi-box-seam', 'Products') }}
+      {{ alink('admin.categories', 'bi-grid', 'Categories') }}
+      {{ alink('admin.orders',     'bi-receipt', 'Orders') }}
+      {{ alink('admin.users',      'bi-people', 'Users') }}
+      {{ alink('admin.coupons',    'bi-tag', 'Coupons') }}
+      {{ alink('admin.reviews',    'bi-star', 'Reviews') }}
+      {{ alink('admin.analytics',  'bi-bar-chart', 'Analytics') }}
+      <li><hr class="my-1"></li>
+      <li>
+        <a href="{{ url_for('main.home') }}" class="nav-link rounded-3 d-flex align-items-center gap-2 px-2 py-2 small text-muted">
+          <i class="bi bi-house"></i><span>Storefront</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <!-- Sidebar -->
+    <div class="col-lg-3">
+      {% include "dashboard/_sidebar.html" %}
+    </div>
+    <!-- Main -->
+    <div class="col-lg-9">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <img src="{{ url_for('static', filename=current_user.avatar) }}"
+             onerror="this.src='https://ui-avatars.com/api/?name={{ current_user.full_name | urlencode }}&size=60&background=6366f1&color=fff'"
+             class="rounded-circle" width="60" height="60" style="object-fit:cover;">
+        <div>
+          <h4 class="fw-bold mb-0">Hello, {{ current_user.first_name }}! 👋</h4>
+          <div class="text-muted small">{{ current_user.email }}</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="row g-3 mb-4">
+        {% for item in [
+          {'icon':'bi-box-seam','color':'primary','label':'Total Orders','value': current_user.orders.count()},
+          {'icon':'bi-heart','color':'danger','label':'Wishlist Items','value': wishlist_count},
+          {'icon':'bi-geo-alt','color':'success','label':'Saved Addresses','value': current_user.addresses.count()},
+          {'icon':'bi-star','color':'warning','label':'Reviews Written','value': current_user.reviews.count()},
+        ] %}
+        <div class="col-6 col-md-3">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center py-3">
+              <i class="bi {{ item.icon }} fs-2 text-{{ item.color }} mb-2 d-block"></i>
+              <div class="fw-bold fs-4">{{ item.value }}</div>
+              <div class="text-muted small">{{ item.label }}</div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center pt-3">
+          <h5 class="fw-bold mb-0">Recent Orders</h5>
+          <a href="{{ url_for('main.my_orders') }}" class="btn btn-sm btn-outline-primary rounded-pill">View All</a>
+        </div>
+        <div class="card-body p-0">
+          {% if orders %}
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Order #</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for order in orders %}
+                <tr>
+                  <td><span class="fw-mono">{{ order.order_number }}</span></td>
+                  <td class="text-muted small">{{ order.created_at.strftime('%b %d, %Y') }}</td>
+                  <td>{{ order.items.count() }}</td>
+                  <td class="fw-semibold">${{ "%.2f"|format(order.grand_total|float) }}</td>
+                  <td><span class="badge bg-{{ order.status_badge }}-subtle text-{{ order.status_badge }} text-capitalize">{{ order.status }}</span></td>
+                  <td><a href="{{ url_for('main.order_detail', order_id=order.id) }}" class="btn btn-sm btn-link text-primary p-0">View</a></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="text-center py-5">
+            <i class="bi bi-box display-2 text-muted opacity-25 mb-3 d-block"></i>
+            <p class="text-muted mb-2">No orders yet.</p>
+            <a href="{{ url_for('main.products') }}" class="btn btn-primary btn-sm rounded-pill px-4">Start Shopping</a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

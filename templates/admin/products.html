@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Manage Products{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="row g-4">
+    <div class="col-lg-2 col-md-3">{% include "admin/_sidebar.html" %}</div>
+    <div class="col-lg-10 col-md-9">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h4 class="fw-bold mb-0"><i class="bi bi-box-seam me-2 text-primary"></i>Products</h4>
+        <div class="d-flex gap-2">
+          <form method="GET" class="d-flex gap-2">
+            <input type="search" name="q" class="form-control form-control-sm" placeholder="Search…" value="{{ q }}">
+            <button class="btn btn-sm btn-outline-primary">Search</button>
+          </form>
+          <a href="{{ url_for('admin.add_product') }}" class="btn btn-primary btn-sm rounded-pill px-3">
+            <i class="bi bi-plus-lg me-1"></i>Add Product
+          </a>
+        </div>
+      </div>
+      <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 align-middle small">
+            <thead class="table-light">
+              <tr><th>#</th><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              {% for p in pagination.items %}
+              <tr>
+                <td class="text-muted">{{ p.id }}</td>
+                <td>
+                  <img src="{{ url_for('static', filename=p.primary_image) }}"
+                       onerror="this.src='https://placehold.co/40x40/f8f9fa/6c757d?text=p'"
+                       width="40" height="40" class="rounded-2" style="object-fit:cover;">
+                </td>
+                <td class="fw-semibold" style="max-width:200px;">
+                  <div class="text-truncate">{{ p.name }}</div>
+                  <div class="text-muted" style="font-size:.7rem;">SKU: {{ p.sku or '-' }}</div>
+                </td>
+                <td>{{ p.category.name }}</td>
+                <td class="fw-semibold">${{ "%.2f"|format(p.price|float) }}</td>
+                <td>
+                  <span class="{{ 'text-danger fw-semibold' if p.stock == 0 else ('text-warning fw-semibold' if p.low_stock else '') }}">
+                    {{ p.stock }}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge {{ 'bg-success-subtle text-success' if p.is_active else 'bg-danger-subtle text-danger' }}">
+                    {{ 'Active' if p.is_active else 'Inactive' }}
+                  </span>
+                </td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <a href="{{ url_for('main.product_detail', slug=p.slug) }}" target="_blank"
+                       class="btn btn-xs btn-outline-secondary btn-sm rounded" title="View"><i class="bi bi-eye"></i></a>
+                    <a href="{{ url_for('admin.edit_product', product_id=p.id) }}"
+                       class="btn btn-xs btn-outline-primary btn-sm rounded" title="Edit"><i class="bi bi-pencil"></i></a>
+                    <form action="{{ url_for('admin.delete_product', product_id=p.id) }}" method="POST"
+                          onsubmit="return confirm('Delete this product?')" class="d-inline">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button class="btn btn-xs btn-outline-danger btn-sm rounded" title="Delete"><i class="bi bi-trash3"></i></button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% if pagination.pages > 1 %}
+      <nav class="mt-3 d-flex justify-content-center">
+        <ul class="pagination pagination-sm">
+          {% for p in pagination.iter_pages() %}
+          {% if p %}<li class="page-item {{ 'active' if p == pagination.page }}"><a class="page-link" href="{{ url_for('admin.products', page=p, q=q) }}">{{ p }}</a></li>{% endif %}
+          {% endfor %}
+        </ul>
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

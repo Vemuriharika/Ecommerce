@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+{% block content %}
+<div class="min-vh-100 d-flex align-items-center bg-light-subtle py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="text-center mb-4">
+          <a href="{{ url_for('main.home') }}" class="text-decoration-none">
+            <i class="bi bi-bag-heart-fill text-primary display-5"></i>
+            <h4 class="fw-bold mt-2">Watson<span class="text-primary">Mart</span></h4>
+          </a>
+          <p class="text-muted">Welcome back! Please sign in.</p>
+        </div>
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body p-4">
+            <form action="{{ url_for('auth.login') }}" method="POST" novalidate>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Email Address</label>
+                {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="you@example.com", autofocus=true) }}
+                {% for e in form.email.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between">
+                  <label class="form-label fw-semibold">Password</label>
+                  <a href="{{ url_for('auth.forgot_password') }}" class="small text-muted">Forgot password?</a>
+                </div>
+                {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Your password") }}
+                {% for e in form.password.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+              <div class="mb-4 form-check">
+                {{ form.remember(class="form-check-input") }}
+                <label class="form-check-label text-muted small" for="remember">Keep me signed in</label>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 btn-lg rounded-pill fw-semibold">Sign In</button>
+            </form>
+          </div>
+        </div>
+        <p class="text-center mt-3 text-muted small">
+          Don't have an account? <a href="{{ url_for('auth.register') }}" class="fw-semibold text-primary">Create one</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

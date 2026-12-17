@@ -1,0 +1,1142 @@
+# openapi: "3.0.3"
+
+# info:
+#   title: WatsonMart REST API
+#   description: >
+#     Complete REST API for WatsonMart e-commerce store.
+#     Exposes product browsing, cart management, user authentication, and order
+#     placement as JSON endpoints.  Designed for direct import into
+#     IBM watsonx Orchestrate as AI tools.
+#     All error responses include an "errors" array for structured error handling.
+#   version: "1.0.0"
+#   contact:
+#     name: WatsonMart API Support
+#     email: api@watsonmart.com
+
+# servers:
+#   - url: http://localhost:5000/api
+#     description: Local development server
+#   - url: https://your-domain.com/api
+#     description: Production server
+
+# # ── Security ──────────────────────────────────────────────────────────────────
+# components:
+#   securitySchemes:
+#     BearerAuth:
+#       type: http
+#       scheme: bearer
+#       bearerFormat: JWT
+#       description: >
+#         Obtain a JWT by calling POST /api/login.
+#         Pass it in every protected request as:
+#           Authorization: Bearer <token>
+
+#   # ── Reusable Schemas ────────────────────────────────────────────────────────
+#   schemas:
+#     SuccessEnvelope:
+#       type: object
+#       properties:
+#         success:
+#           type: boolean
+#           example: true
+#         message:
+#           type: string
+#           example: "Operation completed successfully."
+#         data:
+#           description: Payload — shape varies per endpoint.
+
+#     ErrorEnvelope:
+#       type: object
+#       properties:
+#         success:
+#           type: boolean
+#           example: false
+#         message:
+#           type: string
+#           example: "Product not found."
+#         errors:
+#           type: array
+#           description: Detailed list of individual validation or error messages.
+#           items:
+#             type: string
+#           example: []
+
+#     Pagination:
+#       type: object
+#       properties:
+#         page: { type: integer, example: 1 }
+#         per_page: { type: integer, example: 20 }
+#         total: { type: integer, example: 150 }
+#         pages: { type: integer, example: 8 }
+#         has_next: { type: boolean, example: true }
+#         has_prev: { type: boolean, example: false }
+
+#     User:
+#       type: object
+#       properties:
+#         id: { type: integer, example: 1 }
+#         username: { type: string, example: "jdoe" }
+#         email: { type: string, format: email, example: "jdoe@example.com" }
+#         first_name: { type: string, example: "Jane" }
+#         last_name: { type: string, example: "Doe" }
+#         full_name: { type: string, example: "Jane Doe" }
+#         phone: { type: string, example: "+1-555-0100" }
+#         is_admin: { type: boolean, example: false }
+#         is_verified: { type: boolean, example: true }
+#         created_at: { type: string, format: date-time }
+#         last_login: { type: string, format: date-time }
+
+#     Category:
+#       type: object
+#       properties:
+#         id: { type: integer, example: 3 }
+#         name: { type: string, example: "Electronics" }
+#         slug: { type: string, example: "electronics" }
+
+#     Tag:
+#       type: object
+#       properties:
+#         id: { type: integer, example: 7 }
+#         name: { type: string, example: "wireless" }
+
+#     Product:
+#       type: object
+#       properties:
+#         id: { type: integer, example: 42 }
+#         name: { type: string, example: "Wireless Headphones Pro" }
+#         slug: { type: string, example: "wireless-headphones-pro" }
+#         description: { type: string }
+#         short_desc: { type: string }
+#         price: { type: number, format: float, example: 89.99 }
+#         compare_price:
+#           { type: number, format: float, example: 129.99, nullable: true }
+#         discount_percent: { type: integer, example: 30 }
+#         sku: { type: string, example: "WHP-001" }
+#         stock: { type: integer, example: 45 }
+#         in_stock: { type: boolean, example: true }
+#         low_stock: { type: boolean, example: false }
+#         is_featured: { type: boolean }
+#         is_bestseller: { type: boolean }
+#         is_new_arrival: { type: boolean }
+#         avg_rating: { type: number, format: float, example: 4.5 }
+#         review_count: { type: integer, example: 120 }
+#         category: { $ref: "#/components/schemas/Category" }
+#         primary_image: { type: string }
+#         tags:
+#           type: array
+#           items: { $ref: "#/components/schemas/Tag" }
+
+#     CartItem:
+#       type: object
+#       properties:
+#         id: { type: integer, example: 5 }
+#         product_id: { type: integer, example: 42 }
+#         product_name: { type: string, example: "Wireless Headphones Pro" }
+#         product_sku: { type: string, example: "WHP-001" }
+#         unit_price: { type: number, format: float, example: 89.99 }
+#         quantity: { type: integer, example: 2 }
+#         line_total: { type: number, format: float, example: 179.98 }
+#         primary_image: { type: string }
+
+#     Cart:
+#       type: object
+#       properties:
+#         cart_id: { type: integer, example: 1 }
+#         item_count: { type: integer, example: 3 }
+#         subtotal: { type: number, format: float, example: 209.97 }
+#         tax: { type: number, format: float, example: 16.80 }
+#         shipping: { type: number, format: float, example: 5.99 }
+#         grand_total: { type: number, format: float, example: 232.76 }
+#         items:
+#           type: array
+#           items: { $ref: "#/components/schemas/CartItem" }
+
+#     ShippingAddress:
+#       type: object
+#       properties:
+#         name: { type: string, example: "Jane Doe" }
+#         address: { type: string, example: "123 Main St" }
+#         city: { type: string, example: "Austin" }
+#         state: { type: string, example: "TX" }
+#         zip: { type: string, example: "78701" }
+#         country: { type: string, example: "United States" }
+#         phone: { type: string, example: "+1-555-0100" }
+
+#     OrderItem:
+#       type: object
+#       properties:
+#         id: { type: integer, example: 10 }
+#         product_id: { type: integer, example: 42 }
+#         product_name: { type: string, example: "Wireless Headphones Pro" }
+#         product_sku: { type: string, example: "WHP-001" }
+#         quantity: { type: integer, example: 2 }
+#         unit_price: { type: number, format: float, example: 89.99 }
+#         line_total: { type: number, format: float, example: 179.98 }
+
+#     Order:
+#       type: object
+#       properties:
+#         id: { type: integer, example: 1001 }
+#         order_number: { type: string, example: "ORDAB12CD34" }
+#         status:
+#           type: string
+#           enum:
+#             [
+#               pending,
+#               confirmed,
+#               processing,
+#               shipped,
+#               delivered,
+#               cancelled,
+#               refunded,
+#             ]
+#           example: "pending"
+#         payment_method: { type: string, example: "cod" }
+#         payment_status: { type: string, example: "pending" }
+#         subtotal: { type: number, format: float, example: 209.97 }
+#         tax_amount: { type: number, format: float, example: 16.80 }
+#         shipping_cost: { type: number, format: float, example: 5.99 }
+#         discount_amount: { type: number, format: float, example: 0.00 }
+#         grand_total: { type: number, format: float, example: 232.76 }
+#         coupon_code: { type: string, nullable: true }
+#         notes: { type: string, nullable: true }
+#         tracking_number: { type: string, nullable: true }
+#         shipping_address: { $ref: "#/components/schemas/ShippingAddress" }
+#         items:
+#           type: array
+#           items: { $ref: "#/components/schemas/OrderItem" }
+#         created_at: { type: string, format: date-time }
+#         updated_at: { type: string, format: date-time }
+
+#   # ── Paths ─────────────────────────────────────────────────────────────────────
+#   # paths:
+
+#   # ── Health ────────────────────────────────────────────────────────────────
+
+#   /health:
+#     get:
+#       operationId: healthCheck
+#       summary: Liveness and readiness probe
+#       description: >
+#         Returns the health status of the API and its database connection.
+#         Use this endpoint for load balancer checks, k8s readiness probes,
+#         and IBM watsonx Orchestrate connectivity verification.
+#         Returns HTTP 200 when healthy, HTTP 503 when the database is unavailable.
+#       tags: [System]
+#       responses:
+#         "200":
+#           description: Service is healthy
+#           content:
+#             application/json:
+#               schema:
+#                 type: object
+#                 properties:
+#                   success:
+#                     type: boolean
+#                     example: true
+#                   status:
+#                     type: string
+#                     enum: [healthy, unhealthy]
+#                     example: "healthy"
+#                   database:
+#                     type: string
+#                     enum: [connected, unavailable]
+#                     example: "connected"
+#                   version:
+#                     type: string
+#                     example: "1.0.0"
+#               example:
+#                 success: true
+#                 status: "healthy"
+#                 database: "connected"
+#                 version: "1.0.0"
+#         "503":
+#           description: Service is unavailable (database unreachable)
+#           content:
+#             application/json:
+#               schema:
+#                 type: object
+#                 properties:
+#                   success: { type: boolean, example: false }
+#                   status: { type: string, example: "unhealthy" }
+#                   database: { type: string, example: "unavailable" }
+#                   version: { type: string, example: "1.0.0" }
+
+#   # ── Authentication ────────────────────────────────────────────────────────
+
+#   /login:
+#     post:
+#       operationId: loginUser
+#       summary: Authenticate a user and obtain a JWT
+#       description: >
+#         Validates email and password, records last login time, and returns a
+#         signed JWT valid for 24 hours plus the user's public profile.
+#       tags: [Authentication]
+#       requestBody:
+#         required: true
+#         content:
+#           application/json:
+#             schema:
+#               type: object
+#               required: [email, password]
+#               properties:
+#                 email:
+#                   type: string
+#                   format: email
+#                   example: "user@example.com"
+#                 password:
+#                   type: string
+#                   format: password
+#                   example: "SecurePass123"
+#       responses:
+#         "200":
+#           description: Login successful
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data:
+#                         type: object
+#                         properties:
+#                           token: { type: string, description: "Bearer JWT" }
+#                           user: { $ref: "#/components/schemas/User" }
+#               example:
+#                 success: true
+#                 message: "Login successful."
+#                 data:
+#                   token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+#                   user:
+#                     id: 1
+#                     username: "jdoe"
+#                     email: "jdoe@example.com"
+#                     first_name: "Jane"
+#                     last_name: "Doe"
+#                     is_admin: false
+#         "400":
+#           description: Missing fields
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+#         "401":
+#           description: Invalid credentials
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   /logout:
+#     post:
+#       operationId: logoutUser
+#       summary: Invalidate the current session (client-side token deletion)
+#       description: >
+#         Stateless JWT logout — the server returns success and the client
+#         must discard the token.  No server-side blacklisting is performed.
+#       tags: [Authentication]
+#       security:
+#         - BearerAuth: []
+#       responses:
+#         "200":
+#           description: Logout acknowledged
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/SuccessEnvelope" }
+#         "401":
+#           description: Missing or invalid token
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   /profile:
+#     get:
+#       operationId: getProfile
+#       summary: Return the authenticated user's profile
+#       description: Returns all public fields of the currently authenticated user.
+#       tags: [Authentication]
+#       security:
+#         - BearerAuth: []
+#       responses:
+#         "200":
+#           description: Profile data
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data: { $ref: "#/components/schemas/User" }
+#         "401":
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   # ── Products ──────────────────────────────────────────────────────────────
+
+#   /products:
+#     get:
+#       operationId: listProducts
+#       summary: List all active products
+#       description: >
+#         Returns a paginated list of active products.
+#         Supports filtering by featured flag and sorting.
+#       tags: [Products]
+#       parameters:
+#         - name: page
+#           in: query
+#           schema: { type: integer, default: 1, minimum: 1 }
+#           description: Page number
+#         - name: per_page
+#           in: query
+#           schema: { type: integer, default: 20, minimum: 1, maximum: 100 }
+#           description: Results per page
+#         - name: featured
+#           in: query
+#           schema: { type: boolean }
+#           description: Filter to featured products only
+#         - name: sort
+#           in: query
+#           schema:
+#             type: string
+#             enum: [newest, price_asc, price_desc, rating]
+#             default: newest
+#           description: Sort order
+#       responses:
+#         "200":
+#           description: Paginated product list
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data:
+#                         type: object
+#                         properties:
+#                           products:
+#                             type: array
+#                             items: { $ref: "#/components/schemas/Product" }
+#                           pagination:
+#                             { $ref: "#/components/schemas/Pagination" }
+#               example:
+#                 success: true
+#                 message: "Products retrieved successfully."
+#                 data:
+#                   products:
+#                     - id: 42
+#                       name: "Wireless Headphones Pro"
+#                       price: 89.99
+#                       in_stock: true
+#                   pagination:
+#                     page: 1
+#                     per_page: 20
+#                     total: 150
+#                     pages: 8
+#                     has_next: true
+#                     has_prev: false
+
+#   /products/search:
+#     get:
+#       operationId: searchProducts
+#       summary: Search products by keyword
+#       description: >
+#         Full-text search across product name, description, short description,
+#         and category name.
+#       tags: [Products]
+#       parameters:
+#         - name: q
+#           in: query
+#           required: true
+#           schema: { type: string, example: "laptop" }
+#           description: Search term
+#         - name: page
+#           in: query
+#           schema: { type: integer, default: 1 }
+#         - name: per_page
+#           in: query
+#           schema: { type: integer, default: 20, maximum: 100 }
+#       responses:
+#         "200":
+#           description: Search results
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data:
+#                         type: object
+#                         properties:
+#                           query: { type: string }
+#                           products:
+#                             type: array
+#                             items: { $ref: "#/components/schemas/Product" }
+#                           pagination:
+#                             { $ref: "#/components/schemas/Pagination" }
+#         "400":
+#           description: Missing query parameter
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   /products/category/{category_slug}:
+#     get:
+#       operationId: getProductsByCategory
+#       summary: List products in a specific category
+#       description: Returns active products belonging to the given category slug.
+#       tags: [Products]
+#       parameters:
+#         - name: category_slug
+#           in: path
+#           required: true
+#           schema: { type: string, example: "electronics" }
+#           description: URL slug of the category
+#         - name: page
+#           in: query
+#           schema: { type: integer, default: 1 }
+#         - name: per_page
+#           in: query
+#           schema: { type: integer, default: 20, maximum: 100 }
+#         - name: sort
+#           in: query
+#           schema:
+#             type: string
+#             enum: [newest, price_asc, price_desc, rating]
+#             default: newest
+#       responses:
+#         "200":
+#           description: Products in category
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data:
+#                         type: object
+#                         properties:
+#                           category: { $ref: "#/components/schemas/Category" }
+#                           products:
+#                             type: array
+#                             items: { $ref: "#/components/schemas/Product" }
+#                           pagination:
+#                             { $ref: "#/components/schemas/Pagination" }
+#         "404":
+#           description: Category not found
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   /products/{product_id}:
+#     get:
+#       operationId: getProduct
+#       summary: Retrieve a single product by ID
+#       description: Returns the full details of a single active product and increments its view counter.
+#       tags: [Products]
+#       parameters:
+#         - name: product_id
+#           in: path
+#           required: true
+#           schema: { type: integer, example: 42 }
+#           description: Product primary key
+#       responses:
+#         "200":
+#           description: Product detail
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data: { $ref: "#/components/schemas/Product" }
+#         "404":
+#           description: Product not found
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   # ── Cart ──────────────────────────────────────────────────────────────────
+
+#   /cart:
+#     get:
+#       operationId: getCart
+#       summary: Return the current user's cart
+#       description: Returns cart contents with per-item line totals, subtotal, tax, shipping, and grand total.
+#       tags: [Cart]
+#       security:
+#         - BearerAuth: []
+#       responses:
+#         "200":
+#           description: Cart data
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data: { $ref: "#/components/schemas/Cart" }
+#         "401":
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   /cart/add:
+#     post:
+#       operationId: addToCart
+#       summary: Add a product to the cart
+#       description: >
+#         Adds the specified product to the cart with the given quantity.
+#         If the product is already in the cart, the quantities are summed,
+#         capped at available stock.
+#       tags: [Cart]
+#       security:
+#         - BearerAuth: []
+#       requestBody:
+#         required: true
+#         content:
+#           application/json:
+#             schema:
+#               type: object
+#               required: [product_id]
+#               properties:
+#                 product_id:
+#                   type: integer
+#                   example: 42
+#                 quantity:
+#                   type: integer
+#                   default: 1
+#                   minimum: 1
+#                   example: 2
+#       responses:
+#         "201":
+#           description: Product added
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data: { $ref: "#/components/schemas/Cart" }
+#         "400":
+#           description: Validation error or out of stock
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+#         "401":
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+#         "404":
+#           description: Product not found
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   /cart/update:
+#     post:
+#       operationId: updateCart
+#       summary: Set the exact quantity for a cart item
+#       description: >
+#         Updates the quantity for a product already in the cart.
+#         Send quantity=0 to remove the item entirely.
+#       tags: [Cart]
+#       security:
+#         - BearerAuth: []
+#       requestBody:
+#         required: true
+#         content:
+#           application/json:
+#             schema:
+#               type: object
+#               required: [product_id, quantity]
+#               properties:
+#                 product_id:
+#                   type: integer
+#                   example: 42
+#                 quantity:
+#                   type: integer
+#                   minimum: 0
+#                   example: 5
+#       responses:
+#         "200":
+#           description: Cart updated
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data: { $ref: "#/components/schemas/Cart" }
+#         "400":
+#           description: Validation error
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+#         "401":
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+#         "404":
+#           description: Product not in cart
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   /cart/remove/{product_id}:
+#     delete:
+#       operationId: removeFromCart
+#       summary: Remove a specific product from the cart
+#       description: Removes all units of the specified product from the cart.
+#       tags: [Cart]
+#       security:
+#         - BearerAuth: []
+#       parameters:
+#         - name: product_id
+#           in: path
+#           required: true
+#           schema: { type: integer, example: 42 }
+#       responses:
+#         "200":
+#           description: Item removed
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data: { $ref: "#/components/schemas/Cart" }
+#         "401":
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+#         "404":
+#           description: Product not in cart
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   /cart/clear:
+#     delete:
+#       operationId: clearCart
+#       summary: Remove all items from the cart
+#       description: Empties the entire cart.
+#       tags: [Cart]
+#       security:
+#         - BearerAuth: []
+#       responses:
+#         "200":
+#           description: Cart cleared
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data: { $ref: "#/components/schemas/Cart" }
+#         "401":
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   # ── Orders ────────────────────────────────────────────────────────────────
+
+#   /orders:
+#     post:
+#       operationId: createOrder
+#       summary: Place a new order from the current cart
+#       description: >
+#         Converts the authenticated user's cart into an Order, deducts stock,
+#         and clears the cart.  Returns the full order record.
+#       tags: [Orders]
+#       security:
+#         - BearerAuth: []
+#       requestBody:
+#         required: true
+#         content:
+#           application/json:
+#             schema:
+#               type: object
+#               required:
+#                 - ship_name
+#                 - ship_address
+#                 - ship_city
+#                 - ship_state
+#                 - ship_zip
+#                 - ship_phone
+#               properties:
+#                 ship_name:
+#                   type: string
+#                   example: "Jane Doe"
+#                 ship_address:
+#                   type: string
+#                   example: "123 Main St"
+#                 ship_city:
+#                   type: string
+#                   example: "Austin"
+#                 ship_state:
+#                   type: string
+#                   example: "TX"
+#                 ship_zip:
+#                   type: string
+#                   example: "78701"
+#                 ship_country:
+#                   type: string
+#                   default: "United States"
+#                   example: "United States"
+#                 ship_phone:
+#                   type: string
+#                   example: "+1-555-0100"
+#                 payment_method:
+#                   type: string
+#                   enum: [cod, stripe, paypal, razorpay]
+#                   default: cod
+#                   example: "cod"
+#                 notes:
+#                   type: string
+#                   example: "Leave at the front door."
+#       responses:
+#         "201":
+#           description: Order placed successfully
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data: { $ref: "#/components/schemas/Order" }
+#               example:
+#                 success: true
+#                 message: "Order #ORDAB12CD34 placed successfully."
+#                 data:
+#                   id: 1001
+#                   order_number: "ORDAB12CD34"
+#                   status: "pending"
+#                   grand_total: 232.76
+#         "400":
+#           description: Empty cart or validation error
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+#         "401":
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#     get:
+#       operationId: listOrders
+#       summary: List the authenticated user's orders
+#       description: Returns all orders for the current user, newest first.
+#       tags: [Orders]
+#       security:
+#         - BearerAuth: []
+#       parameters:
+#         - name: page
+#           in: query
+#           schema: { type: integer, default: 1 }
+#         - name: per_page
+#           in: query
+#           schema: { type: integer, default: 10, maximum: 50 }
+#         - name: status
+#           in: query
+#           schema:
+#             type: string
+#             enum:
+#               [
+#                 pending,
+#                 confirmed,
+#                 processing,
+#                 shipped,
+#                 delivered,
+#                 cancelled,
+#                 refunded,
+#               ]
+#           description: Filter by order status
+#       responses:
+#         "200":
+#           description: Order list
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data:
+#                         type: object
+#                         properties:
+#                           orders:
+#                             type: array
+#                             items: { $ref: "#/components/schemas/Order" }
+#                           pagination:
+#                             { $ref: "#/components/schemas/Pagination" }
+#         "401":
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+#   /orders/{order_id}:
+#     get:
+#       operationId: getOrder
+#       summary: Retrieve a specific order
+#       description: Returns a single order belonging to the authenticated user.
+#       tags: [Orders]
+#       security:
+#         - BearerAuth: []
+#       parameters:
+#         - name: order_id
+#           in: path
+#           required: true
+#           schema: { type: integer, example: 1001 }
+#           description: Order primary key
+#       responses:
+#         "200":
+#           description: Order detail
+#           content:
+#             application/json:
+#               schema:
+#                 allOf:
+#                   - $ref: "#/components/schemas/SuccessEnvelope"
+#                   - type: object
+#                     properties:
+#                       data: { $ref: "#/components/schemas/Order" }
+#         "401":
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+#         "404":
+#           description: Order not found
+#           content:
+#             application/json:
+#               schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+# # ── Tags ─────────────────────────────────────────────────────────────────────
+# tags:
+#   - name: System
+#     description: Health check and system status endpoints
+#   - name: Authentication
+#     description: Login, logout, and user profile operations
+#   - name: Products
+#     description: Browse, search, and retrieve product details
+#   - name: Cart
+#     description: Manage the shopping cart (requires JWT)
+#   - name: Orders
+#     description: Place and retrieve orders (requires JWT)
+
+openapi: 3.0.3
+
+info:
+  title: WatsonMart API
+  version: 1.0.0
+  description: REST API for WatsonMart AI Assistant
+
+servers:
+  - url: https://your-domain.com
+
+tags:
+  - name: Authentication
+  - name: Products
+  - name: Cart
+  - name: Orders
+
+paths:
+  /api/health:
+    get:
+      tags:
+        - Authentication
+      operationId: healthCheck
+      summary: Health Check
+      responses:
+        "200":
+          description: API is running
+
+  /api/login:
+    post:
+      tags:
+        - Authentication
+      operationId: loginUser
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+
+  /api/products:
+    get:
+      tags:
+        - Products
+      operationId: getProducts
+      summary: Get Products
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Product list
+
+  /api/products/search:
+    get:
+      tags:
+        - Products
+      operationId: searchProducts
+      summary: Search Products
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Search results
+
+  /api/products/{id}:
+    get:
+      tags:
+        - Products
+      operationId: getProductById
+      summary: Product Details
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product information
+
+  /api/cart:
+    get:
+      tags:
+        - Cart
+      operationId: getCart
+      summary: View Cart
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Cart details
+
+  /api/cart/add:
+    post:
+      tags:
+        - Cart
+      operationId: addToCart
+      summary: Add Product to Cart
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddCartRequest"
+      responses:
+        "200":
+          description: Product added
+
+  /api/cart/remove/{id}:
+    delete:
+      tags:
+        - Cart
+      operationId: removeFromCart
+      summary: Remove Product
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Removed successfully
+
+  /api/orders:
+    post:
+      tags:
+        - Orders
+      operationId: placeOrder
+      summary: Place Order
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Order created
+
+  /api/orders/{id}:
+    get:
+      tags:
+        - Orders
+      operationId: getOrder
+      summary: Get Order
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Order details
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    AddCartRequest:
+      type: object
+      required:
+        - product_id
+        - quantity
+      properties:
+        product_id:
+          type: integer
+        quantity:
+          type: integer

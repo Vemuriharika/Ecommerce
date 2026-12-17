@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_product_card with context %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- ─── Hero Banner ─────────────────────────────────────────────────────────── -->
+<section class="hero-section position-relative overflow-hidden">
+  <div class="hero-bg"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center min-vh-80">
+      <div class="col-lg-6 py-5">
+        <span class="badge bg-primary-soft text-primary fw-semibold px-3 py-2 rounded-pill mb-3 d-inline-block animate-fade-up">
+          <i class="bi bi-stars me-1"></i> New Season Arrivals
+        </span>
+        <h1 class="display-4 fw-bold lh-sm mb-4 animate-fade-up animate-delay-1">
+          Discover <span class="text-gradient">Premium</span><br>Products for You
+        </h1>
+        <p class="lead text-muted mb-4 animate-fade-up animate-delay-2">
+          Shop thousands of curated products at unbeatable prices. Free shipping on orders over $50.
+        </p>
+        <div class="d-flex flex-wrap gap-3 animate-fade-up animate-delay-3">
+          <a href="{{ url_for('main.products') }}" class="btn btn-primary btn-lg rounded-pill px-4">
+            <i class="bi bi-bag me-2"></i>Shop Now
+          </a>
+          <a href="{{ url_for('main.about') }}" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+            Learn More <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+        <div class="mt-4 d-flex gap-4 animate-fade-up animate-delay-4">
+          <div class="text-center">
+            <div class="fw-bold fs-4 text-primary">50K+</div>
+            <div class="text-muted small">Products</div>
+          </div>
+          <div class="text-center">
+            <div class="fw-bold fs-4 text-primary">120K+</div>
+            <div class="text-muted small">Customers</div>
+          </div>
+          <div class="text-center">
+            <div class="fw-bold fs-4 text-primary">4.9★</div>
+            <div class="text-muted small">Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center py-4 d-none d-lg-block animate-fade-up">
+        <div class="hero-image-wrapper">
+          <div class="hero-circle-bg"></div>
+          <img src="{{ url_for('static', filename='images/hero-product.png') }}"
+               onerror="this.src='https://placehold.co/500x450/6366f1/ffffff?text=WatsonMart'"
+               alt="Hero Product" class="hero-product-img img-fluid">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Categories ──────────────────────────────────────────────────────────── -->
+<section class="py-5 bg-light-subtle">
+  <div class="container">
+    <div class="section-header text-center mb-4">
+      <span class="section-badge">Browse Categories</span>
+      <h2 class="section-title">Shop By Category</h2>
+      <p class="text-muted">Explore our wide range of product categories</p>
+    </div>
+    <div class="row g-3 justify-content-center">
+      {% for cat in categories %}
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+        <a href="{{ url_for('main.products', category=cat.slug) }}" class="text-decoration-none">
+          <div class="category-card text-center p-3 rounded-3 h-100">
+            <div class="category-icon-wrap mx-auto mb-2">
+              <i class="{{ cat.icon }} fs-2 text-primary"></i>
+            </div>
+            <div class="fw-semibold small">{{ cat.name }}</div>
+            <div class="text-muted" style="font-size:.75rem;">{{ cat.products.filter_by(is_active=True).count() }} items</div>
+          </div>
+        </a>
+      </div>
+      {% else %}
+      <div class="col-12 text-center text-muted py-4">No categories yet. <a href="{{ url_for('admin.add_category') }}">Add one</a></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ─── Featured Products ───────────────────────────────────────────────────── -->
+{% if featured %}
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <span class="section-badge">Hand Picked</span>
+        <h2 class="section-title mb-0">Featured Products</h2>
+      </div>
+      <a href="{{ url_for('main.products') }}" class="btn btn-outline-primary btn-sm rounded-pill">View All <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4">
+      {% for product in featured %}
+      {{ render_product_card(product) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ─── Promo Banner ─────────────────────────────────────────────────────────── -->
+<section class="py-5 promo-banner-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="promo-card promo-card-1 rounded-4 p-4 d-flex align-items-center gap-4">
+          <div>
+            <span class="badge bg-warning text-dark mb-2">Limited Offer</span>
+            <h4 class="fw-bold text-white mb-1">Up to 40% Off</h4>
+            <p class="text-white-50 small mb-3">On selected electronics</p>
+            <a href="{{ url_for('main.products') }}" class="btn btn-light btn-sm rounded-pill px-3">Shop Now <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+          <div class="ms-auto d-none d-sm-block">
+            <i class="bi bi-laptop fs-1 text-white-50"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="promo-card promo-card-2 rounded-4 p-4 d-flex align-items-center gap-4">
+          <div>
+            <span class="badge bg-primary mb-2">Free Shipping</span>
+            <h4 class="fw-bold text-white mb-1">Orders Over $50</h4>
+            <p class="text-white-50 small mb-3">Express delivery available</p>
+            <a href="{{ url_for('main.products') }}" class="btn btn-light btn-sm rounded-pill px-3">Shop Now <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+          <div class="ms-auto d-none d-sm-block">
+            <i class="bi bi-truck fs-1 text-white-50"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Best Sellers ─────────────────────────────────────────────────────────── -->
+{% if bestsellers %}
+<section class="py-5 bg-light-subtle">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <span class="section-badge text-danger">🔥 Trending</span>
+        <h2 class="section-title mb-0">Best Sellers</h2>
+      </div>
+      <a href="{{ url_for('main.products', sort='popular') }}" class="btn btn-outline-primary btn-sm rounded-pill">View All <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4">
+      {% for product in bestsellers %}
+      {{ render_product_card(product) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ─── New Arrivals ──────────────────────────────────────────────────────────── -->
+{% if new_arrivals %}
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <span class="section-badge text-success">✨ Just In</span>
+        <h2 class="section-title mb-0">New Arrivals</h2>
+      </div>
+      <a href="{{ url_for('main.products', sort='newest') }}" class="btn btn-outline-primary btn-sm rounded-pill">View All <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4">
+      {% for product in new_arrivals %}
+      {{ render_product_card(product) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ─── Why Choose Us ────────────────────────────────────────────────────────── -->
+<section class="py-5 bg-light-subtle">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-badge">Why Us</span>
+      <h2 class="section-title">Why Choose WatsonMart?</h2>
+    </div>
+    <div class="row g-4">
+      {% for item in [
+        {'icon':'bi-truck','color':'text-primary','title':'Fast Delivery','desc':'Free delivery on orders over $50. Express shipping available.'},
+        {'icon':'bi-shield-check','color':'text-success','title':'Secure Payments','desc':'100% secure payment processing with multiple options.'},
+        {'icon':'bi-arrow-return-left','color':'text-warning','title':'Easy Returns','desc':'30-day hassle-free return policy on all products.'},
+        {'icon':'bi-headset','color':'text-info','title':'24/7 Support','desc':'Round-the-clock customer support via chat and email.'},
+      ] %}
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card text-center p-4 rounded-3 h-100">
+          <div class="feature-icon-wrap mx-auto mb-3">
+            <i class="{{ item.icon }} fs-2 {{ item.color }}"></i>
+          </div>
+          <h5 class="fw-semibold mb-2">{{ item.title }}</h5>
+          <p class="text-muted small mb-0">{{ item.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ─── Testimonials ─────────────────────────────────────────────────────────── -->
+<section class="py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-badge">Social Proof</span>
+      <h2 class="section-title">What Our Customers Say</h2>
+    </div>
+    <div class="row g-4">
+      {% for t in testimonials %}
+      <div class="col-md-6 col-lg-3">
+        <div class="testimonial-card p-4 rounded-3 h-100">
+          <div class="d-flex gap-1 mb-3">
+            {% for i in range(t.rating) %}
+            <i class="bi bi-star-fill text-warning small"></i>
+            {% endfor %}
+          </div>
+          <p class="text-muted small mb-3 fst-italic">"{{ t.text }}"</p>
+          <div class="d-flex align-items-center gap-2">
+            <img src="{{ url_for('static', filename='images/' + t.avatar) }}"
+                 onerror="this.src='https://ui-avatars.com/api/?name={{ t.name | urlencode }}&size=40&background=6366f1&color=fff'"
+                 class="rounded-circle" width="40" height="40" style="object-fit:cover;" alt="{{ t.name }}">
+            <div>
+              <div class="fw-semibold small">{{ t.name }}</div>
+              <div class="text-muted" style="font-size:.75rem;">{{ t.location }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ─── Newsletter CTA ────────────────────────────────────────────────────────── -->
+<section class="py-5 newsletter-section">
+  <div class="container">
+    <div class="newsletter-box rounded-4 p-5 text-center">
+      <i class="bi bi-envelope-heart-fill fs-1 text-primary mb-3 d-block"></i>
+      <h3 class="fw-bold mb-2">Stay in the Loop</h3>
+      <p class="text-muted mb-4">Subscribe for exclusive deals, new arrivals, and insider tips.</p>
+      <form action="{{ url_for('main.newsletter_subscribe') }}" method="POST" class="row justify-content-center g-2">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="col-sm-6">
+          <input type="email" name="email" class="form-control form-control-lg rounded-pill" placeholder="your@email.com" required>
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4">Subscribe <i class="bi bi-arrow-right ms-1"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

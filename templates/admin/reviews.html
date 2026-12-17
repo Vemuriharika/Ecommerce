@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Manage Reviews{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="row g-4">
+    <div class="col-lg-2 col-md-3">{% include "admin/_sidebar.html" %}</div>
+    <div class="col-lg-10 col-md-9">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h4 class="fw-bold mb-0"><i class="bi bi-star me-2 text-primary"></i>Reviews</h4>
+        <div class="btn-group btn-group-sm">
+          <a href="{{ url_for('admin.reviews') }}" class="btn {{ 'btn-primary' if not approved else 'btn-outline-secondary' }}">All</a>
+          <a href="{{ url_for('admin.reviews', approved='1') }}" class="btn {{ 'btn-success' if approved == '1' else 'btn-outline-secondary' }}">Approved</a>
+          <a href="{{ url_for('admin.reviews', approved='0') }}" class="btn {{ 'btn-warning' if approved == '0' else 'btn-outline-secondary' }}">Pending</a>
+        </div>
+      </div>
+      <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 align-middle small">
+            <thead class="table-light"><tr><th>Product</th><th>User</th><th>Rating</th><th>Review</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              {% for r in pagination.items %}
+              <tr>
+                <td class="fw-semibold" style="max-width:150px;"><div class="text-truncate">{{ r.product.name }}</div></td>
+                <td>{{ r.user.full_name }}</td>
+                <td><div class="d-flex">{% for i in range(r.rating) %}<i class="bi bi-star-fill text-warning" style="font-size:.7rem;"></i>{% endfor %}</div></td>
+                <td style="max-width:200px;"><div class="text-truncate text-muted">{{ r.body }}</div></td>
+                <td class="text-muted">{{ r.created_at.strftime('%b %d') }}</td>
+                <td><span class="badge {{ 'bg-success-subtle text-success' if r.is_approved else 'bg-warning-subtle text-warning' }}">{{ 'Approved' if r.is_approved else 'Pending' }}</span></td>
+                <td>
+                  {% if not r.is_approved %}
+                  <button class="btn btn-xs btn-sm btn-outline-success rounded me-1 approve-review-btn" data-id="{{ r.id }}" data-url="{{ url_for('admin.approve_review', review_id=r.id) }}"><i class="bi bi-check-lg"></i></button>
+                  {% endif %}
+                  <form action="{{ url_for('admin.delete_review', review_id=r.id) }}" method="POST" onsubmit="return confirm('Delete?')" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-xs btn-sm btn-outline-danger rounded"><i class="bi bi-trash3"></i></button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.querySelectorAll('.approve-review-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const fd = new FormData(); fd.append('csrf_token', '{{ csrf_token() }}');
+    const r = await fetch(btn.dataset.url, {method:'POST', body:fd});
+    const d = await r.json();
+    if (d.success) { btn.closest('tr').querySelector('.badge').className='badge bg-success-subtle text-success'; btn.remove(); }
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f8fafc" rx="20"/>
+  <!-- Screen -->
+  <rect x="70" y="70" width="260" height="180" rx="10" fill="#1e293b"/>
+  <rect x="78" y="78" width="244" height="164" rx="6" fill="#0f172a"/>
+  <!-- Screen content -->
+  <rect x="86" y="86" width="228" height="148" rx="4" fill="#1a1a2e"/>
+  <rect x="96" y="96" width="80" height="10" rx="3" fill="#6366f1"/>
+  <rect x="96" y="114" width="120" height="6" rx="3" fill="#334155"/>
+  <rect x="96" y="128" width="100" height="6" rx="3" fill="#334155"/>
+  <rect x="96" y="142" width="140" height="6" rx="3" fill="#334155"/>
+  <rect x="96" y="156" width="90" height="6" rx="3" fill="#334155"/>
+  <rect x="214" y="96" width="96" height="70" rx="6" fill="#312e81"/>
+  <rect x="220" y="102" width="84" height="58" rx="4" fill="#4338ca"/>
+  <rect x="96" y="178" width="208" height="44" rx="6" fill="#1e3a5f"/>
+  <!-- Hinge -->
+  <rect x="70" y="248" width="260" height="6" rx="3" fill="#334155"/>
+  <!-- Base -->
+  <rect x="50" y="252" width="300" height="26" rx="8" fill="#1e293b"/>
+  <rect x="58" y="258" width="284" height="14" rx="4" fill="#334155"/>
+  <!-- Trackpad -->
+  <rect x="162" y="262" width="76" height="10" rx="4" fill="#475569"/>
+  <text x="200" y="320" font-family="Poppins,sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Pro Laptop</text>
+</svg>

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Create Account{% endblock %}
+{% block content %}
+<div class="min-vh-100 d-flex align-items-center bg-light-subtle py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="text-center mb-4">
+          <a href="{{ url_for('main.home') }}" class="text-decoration-none">
+            <i class="bi bi-bag-heart-fill text-primary display-5"></i>
+            <h4 class="fw-bold mt-2">Watson<span class="text-primary">Mart</span></h4>
+          </a>
+          <p class="text-muted">Create your account to start shopping.</p>
+        </div>
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body p-4">
+            <form action="{{ url_for('auth.register') }}" method="POST" novalidate>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">First Name *</label>
+                  {{ form.first_name(class="form-control" + (" is-invalid" if form.first_name.errors else ""), placeholder="John") }}
+                  {% for e in form.first_name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Last Name *</label>
+                  {{ form.last_name(class="form-control" + (" is-invalid" if form.last_name.errors else ""), placeholder="Doe") }}
+                  {% for e in form.last_name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Username *</label>
+                  {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""), placeholder="johndoe") }}
+                  {% for e in form.username.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Email Address *</label>
+                  {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="you@example.com") }}
+                  {% for e in form.email.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Phone (optional)</label>
+                  {{ form.phone(class="form-control", placeholder="+1 234 567 8900") }}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Password *</label>
+                  {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Min 8 chars") }}
+                  {% for e in form.password.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Confirm Password *</label>
+                  {{ form.confirm(class="form-control" + (" is-invalid" if form.confirm.errors else ""), placeholder="Repeat password") }}
+                  {% for e in form.confirm.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    {{ form.agree(class="form-check-input" + (" is-invalid" if form.agree.errors else "")) }}
+                    <label class="form-check-label small" for="agree">
+                      I agree to the <a href="{{ url_for('main.terms') }}" target="_blank" class="text-primary">Terms &amp; Conditions</a> and
+                      <a href="{{ url_for('main.privacy_policy') }}" target="_blank" class="text-primary">Privacy Policy</a>
+                    </label>
+                    {% for e in form.agree.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary w-100 btn-lg rounded-pill fw-semibold">
+                    <i class="bi bi-person-plus me-2"></i>Create Account
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <p class="text-center mt-3 text-muted small">
+          Already have an account? <a href="{{ url_for('auth.login') }}" class="fw-semibold text-primary">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

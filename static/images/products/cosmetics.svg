@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fff1f2" rx="20"/>
+  <!-- Lipstick -->
+  <rect x="235" y="120" width="44" height="120" rx="10" fill="#be123c"/>
+  <rect x="241" y="126" width="32" height="108" rx="8" fill="#e11d48"/>
+  <rect x="241" y="182" width="32" height="52" rx="6" fill="#9f1239"/>
+  <path d="M241 182 Q257 165 273 182" fill="#fb7185"/>
+  <!-- Foundation -->
+  <rect x="100" y="180" width="100" height="120" rx="14" fill="#c2855a"/>
+  <rect x="106" y="186" width="88" height="108" rx="10" fill="#d4926a"/>
+  <ellipse cx="150" cy="186" rx="44" ry="10" fill="#e8a87c"/>
+  <text x="150" y="240" font-family="sans-serif" font-size="9" fill="white" text-anchor="middle" font-weight="bold">FOUNDATION</text>
+  <text x="150" y="255" font-family="sans-serif" font-size="8" fill="#fde8d8" text-anchor="middle">SPF 30 · 30ml</text>
+  <!-- Mascara -->
+  <rect x="168" y="90" width="26" height="110" rx="8" fill="#0f172a"/>
+  <rect x="172" y="94" width="18" height="100" rx="6" fill="#1e293b"/>
+  <rect x="172" y="160" width="18" height="40" rx="5" fill="#334155"/>
+  <!-- Mascara wand -->
+  <rect x="178" y="60" width="8" height="34" rx="3" fill="#475569"/>
+  <path d="M174 60 Q182 48 190 60" fill="#0f172a"/>
+  <!-- Eye shadow palette -->
+  <rect x="100" y="100" width="68" height="68" rx="10" fill="#1e293b"/>
+  <rect x="105" y="105" width="58" height="58" rx="8" fill="#292524"/>
+  <rect x="108" y="108" width="24" height="24" rx="4" fill="#be185d"/>
+  <rect x="136" y="108" width="24" height="24" rx="4" fill="#7c3aed"/>
+  <rect x="108" y="136" width="24" height="24" rx="4" fill="#b45309"/>
+  <rect x="136" y="136" width="24" height="24" rx="4" fill="#166534"/>
+  <text x="200" y="375" font-family="Poppins,sans-serif" font-size="18" font-weight="700" fill="#881337" text-anchor="middle">Cosmetics Collection</text>
+</svg>

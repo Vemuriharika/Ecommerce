@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="row g-4">
+    <div class="col-lg-2 col-md-3">{% include "admin/_sidebar.html" %}</div>
+    <div class="col-lg-10 col-md-9">
+      <div class="d-flex align-items-center gap-2 mb-4">
+        <a href="{{ url_for('admin.orders') }}" class="btn btn-sm btn-outline-secondary rounded-pill"><i class="bi bi-arrow-left me-1"></i>Back</a>
+        <h4 class="fw-bold mb-0">Order #{{ order.order_number }}</h4>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-8">
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+              <h6 class="fw-bold mb-3">Items</h6>
+              {% for item in order.items %}
+              <div class="d-flex align-items-center gap-3 border-bottom pb-2 mb-2">
+                <div class="flex-grow-1"><div class="fw-semibold small">{{ item.product_name }}</div><div class="text-muted" style="font-size:.72rem;">Qty: {{ item.quantity }} × ${{ "%.2f"|format(item.unit_price|float) }}</div></div>
+                <span class="fw-bold small">${{ "%.2f"|format(item.line_total|float) }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="fw-bold mb-3">Update Status</h6>
+              <form action="" method="POST" novalidate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label fw-semibold">Status</label>{{ form.status(class="form-select") }}</div>
+                  <div class="col-md-6"><label class="form-label fw-semibold">Tracking #</label>{{ form.tracking_number(class="form-control", placeholder="Optional") }}</div>
+                </div>
+                <button type="submit" class="btn btn-primary rounded-pill px-4 mt-3">Update</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body">
+              <h6 class="fw-bold mb-3">Customer</h6>
+              <div class="fw-semibold">{{ order.user.full_name }}</div>
+              <div class="text-muted small">{{ order.user.email }}</div>
+              <div class="text-muted small">{{ order.ship_phone }}</div>
+            </div>
+          </div>
+          <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body">
+              <h6 class="fw-bold mb-3">Shipping</h6>
+              <p class="text-muted small mb-0">{{ order.ship_name }}<br>{{ order.ship_address }}, {{ order.ship_city }}, {{ order.ship_state }} {{ order.ship_zip }}<br>{{ order.ship_country }}</p>
+            </div>
+          </div>
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="fw-bold mb-3">Summary</h6>
+              <div class="d-flex justify-content-between small mb-1"><span class="text-muted">Subtotal</span><span>${{ "%.2f"|format(order.subtotal|float) }}</span></div>
+              <div class="d-flex justify-content-between small mb-1"><span class="text-muted">Shipping</span><span>${{ "%.2f"|format(order.shipping_cost|float) }}</span></div>
+              <div class="d-flex justify-content-between small mb-1"><span class="text-muted">Tax</span><span>${{ "%.2f"|format(order.tax_amount|float) }}</span></div>
+              <hr><div class="d-flex justify-content-between fw-bold"><span>Total</span><span class="text-primary">${{ "%.2f"|format(order.grand_total|float) }}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fff7ed" rx="20"/>
+  <path d="M60 250 Q65 200 100 185 L140 170 L170 160 Q200 150 230 155 L300 165 L340 175 L345 210 Q345 240 320 248 L70 258 Q58 258 60 250 Z" fill="#f97316"/>
+  <path d="M60 250 Q65 200 100 185 L140 170 L170 160" fill="none" stroke="#ea580c" stroke-width="3"/>
+  <path d="M140 170 L145 200 L170 195 L165 165" fill="#fed7aa"/>
+  <path d="M175 162 L180 192 L205 188 L200 158" fill="#fed7aa"/>
+  <path d="M210 158 L215 188 L240 185 L235 156" fill="#fed7aa"/>
+  <path d="M240 158 L245 186 L270 184" fill="#fed7aa"/>
+  <path d="M60 252 L345 245 L345 260 Q320 268 70 266 Z" fill="#1c1917"/>
+  <path d="M80 230 Q120 215 200 218 Q270 220 330 228" fill="none" stroke="#fdba74" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <text x="200" y="365" font-family="Poppins,sans-serif" font-size="20" font-weight="700" fill="#7c2d12" text-anchor="middle">Pro Running Shoes</text>
+</svg>

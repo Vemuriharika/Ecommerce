@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fef3c7" rx="20"/>
+  <path d="M130 80 L80 140 L120 160 L110 300 L290 300 L280 160 L320 140 L270 80 L230 110 Q200 130 170 110 Z" fill="#6366f1"/>
+  <path d="M130 80 L80 140 L120 160 L110 300" fill="none" stroke="#4f46e5" stroke-width="2"/>
+  <path d="M270 80 L320 140 L280 160 L290 300" fill="none" stroke="#4f46e5" stroke-width="2"/>
+  <path d="M150 85 Q200 120 250 85" fill="none" stroke="#a5b4fc" stroke-width="3" stroke-dasharray="4,3"/>
+  <circle cx="200" cy="165" r="6" fill="#a5b4fc"/>
+  <circle cx="200" cy="185" r="6" fill="#a5b4fc"/>
+  <circle cx="200" cy="205" r="6" fill="#a5b4fc"/>
+  <text x="200" y="360" font-family="Poppins,sans-serif" font-size="22" font-weight="700" fill="#1e1b4b" text-anchor="middle">Premium Cotton T-Shirt</text>
+</svg>

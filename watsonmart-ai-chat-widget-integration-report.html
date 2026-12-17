@@ -1,0 +1,360 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WatsonMart — AI Chat Integration Report</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #ffffff;
+    padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  /* Header */
+  .report-header {
+    border-bottom: 2px solid #6366f1;
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+  }
+  .report-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1f2328;
+    letter-spacing: -0.3px;
+  }
+  .report-header .subtitle {
+    color: #57606a;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+  .badge-ok  { background: #dcfce7; color: #166534; }
+  .badge-new { background: #e0e7ff; color: #3730a3; }
+  .badge-mod { background: #fef9c3; color: #854d0e; }
+
+  /* Section headings */
+  h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2328;
+    margin: 28px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3b82d4;
+    margin: 18px 0 6px;
+  }
+
+  /* File table */
+  .file-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .file-table th {
+    text-align: left;
+    padding: 7px 10px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    font-weight: 600;
+    color: #57606a;
+  }
+  .file-table td {
+    padding: 7px 10px;
+    border: 1px solid #e5e7eb;
+    vertical-align: top;
+  }
+  .file-table tr:hover td { background: #fafbfc; }
+  code {
+    font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+    font-size: 12px;
+    background: #f1f5f9;
+    color: #6366f1;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  /* Architecture diagram */
+  .arch-box {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #1f2328;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  /* Route table */
+  .route-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .route-table th {
+    text-align: left;
+    padding: 7px 10px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    font-weight: 600;
+    color: #57606a;
+  }
+  .route-table td {
+    padding: 7px 10px;
+    border: 1px solid #e5e7eb;
+    vertical-align: top;
+  }
+  .method-post { color: #d97706; font-weight: 700; }
+  .method-get  { color: #059669; font-weight: 700; }
+
+  /* Checklist */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 5px 0;
+    padding-left: 24px;
+    position: relative;
+    font-size: 13px;
+  }
+  .checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: 700;
+  }
+
+  /* Intent map */
+  .intent-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .intent-table th {
+    text-align: left;
+    padding: 6px 10px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    font-weight: 600;
+    color: #57606a;
+  }
+  .intent-table td {
+    padding: 6px 10px;
+    border: 1px solid #e5e7eb;
+  }
+
+  /* Setup steps */
+  .steps { counter-reset: step-counter; list-style: none; padding: 0; }
+  .steps li {
+    counter-increment: step-counter;
+    padding: 10px 10px 10px 44px;
+    position: relative;
+    border-left: 2px solid #e5e7eb;
+    margin-left: 16px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .steps li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: -18px;
+    top: 8px;
+    width: 28px;
+    height: 28px;
+    background: #6366f1;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .steps li strong { color: #1f2328; }
+
+  /* Warning banner */
+  .warn {
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #713f12;
+    margin: 14px 0;
+  }
+  .success-banner {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #166534;
+    margin: 14px 0;
+  }
+
+  /* Footer */
+  .report-footer {
+    margin-top: 48px;
+    padding-top: 14px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 11.5px;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  
+  <div class="report-header">
+    <h1>WatsonMart — AI Chat Widget Integration <span class="badge badge-ok">All Checks Pass</span></h1>
+    <div class="subtitle">Leo_Agent · IBM watsonx Orchestrate · Floating Chat Widget</div>
+  </div>
+
+  <div class="success-banner">
+    ✅ Integration complete — all 7 new files created, 4 existing files updated, all Python syntax checks pass.
+  </div>
+
+  
+  <h2>Architecture</h2>
+  <div class="arch-box">Browser  chat-widget.js
+   │  POST /chat  { "message": "Show me laptops" }
+   ▼
+Flask Blueprint  chat.py   (/chat  /chat/history  /chat/reset  /chat/health)
+   │  services/watsonx_service.py
+   │    1. IBM IAM → Bearer token  (WATSONX_API_KEY)
+   │    2. POST /v2/assistants/{AGENT_ID}/sessions/{SID}/message
+   ▼
+IBM watsonx Orchestrate — Leo_Agent
+   │  NLU classifies intent
+   │  Invokes WatsonMart REST API tool
+   ▼
+WatsonMart REST API  /api/products  /api/cart  /api/orders  /api/login …</div>
+
+  
+  <h2>Files Created <span class="badge badge-new">7 new</span></h2>
+  <table class="file-table">
+    <thead>
+      <tr><th>File</th><th>Size</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>services/watsonx_service.py</code></td><td>13,776 B</td><td>IBM IAM auth, session management, <code>send_message()</code>, error classes, connectivity check</td></tr>
+      <tr><td><code>services/__init__.py</code></td><td>30 B</td><td>Package marker</td></tr>
+      <tr><td><code>chat.py</code></td><td>8,188 B</td><td>Flask Blueprint — 4 routes for the widget backend</td></tr>
+      <tr><td><code>static/css/chat-widget.css</code></td><td>11,969 B</td><td>Widget UI styles — dark mode, responsive, matches WatsonMart theme</td></tr>
+      <tr><td><code>static/js/chat-widget.js</code></td><td>14,582 B</td><td>Widget logic — open/close, send, history restore, quick replies, typing indicator</td></tr>
+      <tr><td><code>.env.example</code></td><td>3,415 B</td><td>Environment variable template with all required keys documented</td></tr>
+      <tr><td><code>WATSONX_CHAT_README.md</code></td><td>8,960 B</td><td>Full integration guide, API reference, agent setup instructions</td></tr>
+    </tbody>
+  </table>
+
+  
+  <h2>Files Modified <span class="badge badge-mod">4 updated</span></h2>
+  <table class="file-table">
+    <thead>
+      <tr><th>File</th><th>Change</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>app.py</code></td><td>Added <code>load_dotenv()</code>, imported and registered <code>chat_bp</code></td></tr>
+      <tr><td><code>config.py</code></td><td>Added <code>WATSONX_API_KEY</code>, <code>WATSONX_API_URL</code>, <code>WATSONX_AGENT_ID</code>, <code>WATSONX_AGENT_NAME</code>, <code>WATSONX_PROJECT_ID</code> config keys</td></tr>
+      <tr><td><code>templates/base.html</code></td><td>Injected <code>chat-widget.css</code> link, <code>window.WATSONX_AGENT_NAME</code> global, <code>chat-widget.js</code> script</td></tr>
+      <tr><td><code>requirements.txt</code></td><td>Added comment — no new packages needed (requests + python-dotenv already present)</td></tr>
+    </tbody>
+  </table>
+
+  
+  <h2>New Chat API Routes</h2>
+  <table class="route-table">
+    <thead>
+      <tr><th>Method</th><th>URL</th><th>Auth</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="method-post">POST</td><td><code>/chat</code></td><td>Session</td><td>Send message to Leo_Agent, receive AI reply</td></tr>
+      <tr><td class="method-get">GET</td><td><code>/chat/history</code></td><td>Session</td><td>Retrieve full conversation history for the current session</td></tr>
+      <tr><td class="method-post">POST</td><td><code>/chat/reset</code></td><td>Session</td><td>Clear conversation and start a new watsonx session</td></tr>
+      <tr><td class="method-get">GET</td><td><code>/chat/health</code></td><td>None</td><td>Connectivity probe — checks credentials and IAM reachability</td></tr>
+    </tbody>
+  </table>
+
+  
+  <h2>Widget Features</h2>
+  <ul class="checklist">
+    <li>Floating button — bottom-right corner, indigo gradient matching WatsonMart <code>--primary: #6366f1</code></li>
+    <li>Expand / collapse animation with cubic-bezier spring</li>
+    <li>User messages (right-aligned, blue gradient bubble) + AI messages (left-aligned, grey bubble)</li>
+    <li>AI avatar &amp; user avatar with Bootstrap Icons</li>
+    <li>Animated 3-dot typing indicator while waiting for Leo's response</li>
+    <li>Timestamps on every message (locale-formatted)</li>
+    <li>Auto-scrolling to the latest message</li>
+    <li>Auto-resizing textarea input (grows up to 100 px)</li>
+    <li>Quick-reply chips: Show products, Search laptops, View cart, Track order, Recommend</li>
+    <li>Session persistence — history restores across page navigation</li>
+    <li>New conversation / reset button in header</li>
+    <li>Dark mode support (reads <code>data-bs-theme</code> from WatsonMart's theme toggle)</li>
+    <li>Responsive — adapts to mobile viewports (≤ 480 px)</li>
+    <li>Keyboard accessible — Escape closes, Enter sends, Shift+Enter adds newline</li>
+    <li>Click-outside-to-close behaviour</li>
+    <li>Input HTML-escaped client-side (XSS prevention)</li>
+    <li>Graceful error messages when Leo is unconfigured or unreachable</li>
+  </ul>
+
+  
+  <h2>Natural Language → REST API Mapping</h2>
+  <table class="intent-table">
+    <thead>
+      <tr><th>User says</th><th>WatsonMart API</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>"Show me laptops"</td><td><code>GET /api/products/search?q=laptops</code></td></tr>
+      <tr><td>"Browse electronics"</td><td><code>GET /api/products/category/electronics</code></td></tr>
+      <tr><td>"Add the Lenovo laptop to my cart"</td><td><code>POST /api/cart/add</code></td></tr>
+      <tr><td>"Remove headphones from my cart"</td><td><code>DELETE /api/cart/remove/&lt;id&gt;</code></td></tr>
+      <tr><td>"What's in my cart?"</td><td><code>GET /api/cart</code></td></tr>
+      <tr><td>"Place my order"</td><td><code>POST /api/orders</code></td></tr>
+      <tr><td>"Track my last order"</td><td><code>GET /api/orders/&lt;id&gt;</code></td></tr>
+      <tr><td>"Recommend wireless earbuds"</td><td><code>GET /api/products/search?q=wireless+earbuds</code></td></tr>
+      <tr><td>"Show my profile"</td><td><code>GET /api/profile</code></td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:8px;font-size:12px;color:#57606a">Intent resolution is handled server-side by Leo_Agent in IBM watsonx Orchestrate. Import <code>WatsonMart_API.postman_collection.json</code> as a tool in your Orchestrate instance to register all endpoints.</p>
+
+  
+  <h2>Setup Instructions</h2>
+  <ol class="steps">
+    <li><strong>Copy environment template:</strong><br /><code>cp .env.example .env</code></li>
+    <li><strong>Obtain an IBM Cloud API key</strong> at <a href="https://cloud.ibm.com/iam/apikeys" target="_blank" rel="noopener">cloud.ibm.com/iam/apikeys</a> and set <code>WATSONX_API_KEY</code></li>
+    <li><strong>Create a Watson Assistant agent</strong> named <code>Leo_Agent</code> in IBM watsonx Orchestrate. Copy the <em>Service URL</em> → <code>WATSONX_API_URL</code> and <em>Assistant ID</em> → <code>WATSONX_AGENT_ID</code></li>
+    <li><strong>Import WatsonMart tools</strong> into the agent — upload <code>api/openapi.yaml</code> or <code>WatsonMart_API.postman_collection.json</code> as a skill</li>
+    <li><strong>Restart the server:</strong> <code>python app.py</code></li>
+    <li><strong>Verify connectivity:</strong> <code>GET http://localhost:5000/chat/health</code> should return <code>"configured": true</code></li>
+  </ol>
+
+  <div class="warn">
+    ⚠️ Without valid credentials the widget still appears on every page. Leo will respond with a friendly "not yet configured" message — no errors will surface to users.
+  </div>
+
+  
+  <h2>Security</h2>
+  <ul class="checklist">
+    <li>All IBM API credentials kept server-side — never sent to browser</li>
+    <li>IAM tokens cached in-process with automatic refresh (60-second safety margin)</li>
+    <li>Chat history stored in signed Flask session cookie — not localStorage</li>
+    <li>User input HTML-escaped before DOM insertion (XSS prevention)</li>
+    <li><code>/chat</code> endpoints are not CSRF-exempted (Flask session cookie provides protection)</li>
+    <li>History capped at 100 messages per session to prevent cookie bloat</li>
+  </ul>
+
+  <div class="report-footer">
+    Made with IBM Bob
+  </div>
+</div>
+</body>
+</html>

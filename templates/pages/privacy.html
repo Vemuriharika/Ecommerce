@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-8">
+  <h2 class="fw-bold mb-2">Privacy Policy</h2>
+  <p class="text-muted small mb-5">Last updated: January 1, 2024</p>
+  {% for section in [
+    ('Information We Collect','We collect information you provide directly to us, such as when you create an account, make a purchase, or contact us for support. This includes your name, email address, shipping address, and payment information.'),
+    ('How We Use Your Information','We use the information we collect to process your orders, send transactional emails, improve our services, personalize your experience, and communicate with you about promotions and updates.'),
+    ('Information Sharing','We do not sell or rent your personal information to third parties. We may share your information with service providers who assist us in operating our website and conducting our business.'),
+    ('Data Security','We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.'),
+    ('Cookies','We use cookies and similar tracking technologies to enhance your browsing experience, analyze website traffic, and personalize content.'),
+    ('Your Rights','You have the right to access, update, or delete your personal information. You can do this by logging into your account or contacting our support team.'),
+    ('Contact Us','If you have any questions about this Privacy Policy, please contact us at privacy@watsonmart.com.'),
+  ] %}
+  <h5 class="fw-bold mt-4 mb-2">{{ section[0] }}</h5>
+  <p class="text-muted">{{ section[1] }}</p>
+  {% endfor %}
+</div></div></div>
+{% endblock %}

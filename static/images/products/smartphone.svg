@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f0f4ff" rx="20"/>
+  <rect x="135" y="50" width="130" height="280" rx="24" fill="#1e293b"/>
+  <rect x="141" y="56" width="118" height="268" rx="20" fill="#0f172a"/>
+  <rect x="147" y="72" width="106" height="236" rx="12" fill="#1a1a2e"/>
+  <!-- Screen content -->
+  <rect x="155" y="82" width="90" height="16" rx="6" fill="#6366f1"/>
+  <rect x="155" y="106" width="90" height="60" rx="8" fill="#312e81"/>
+  <circle cx="200" cy="136" r="20" fill="#6366f1" opacity="0.4"/>
+  <circle cx="200" cy="136" r="12" fill="#818cf8"/>
+  <rect x="155" y="175" width="42" height="42" rx="8" fill="#0ea5e9" opacity="0.6"/>
+  <rect x="203" y="175" width="42" height="42" rx="8" fill="#10b981" opacity="0.6"/>
+  <rect x="155" y="224" width="42" height="42" rx="8" fill="#f59e0b" opacity="0.6"/>
+  <rect x="203" y="224" width="42" height="42" rx="8" fill="#ef4444" opacity="0.6"/>
+  <!-- Notch -->
+  <rect x="176" y="58" width="48" height="12" rx="6" fill="#0f172a"/>
+  <circle cx="218" cy="64" r="4" fill="#1e293b"/>
+  <!-- Home indicator -->
+  <rect x="180" y="296" width="40" height="5" rx="3" fill="#334155"/>
+  <!-- Buttons -->
+  <rect x="133" y="120" width="4" height="30" rx="2" fill="#334155"/>
+  <rect x="133" y="158" width="4" height="20" rx="2" fill="#334155"/>
+  <rect x="263" y="128" width="4" height="40" rx="2" fill="#334155"/>
+  <text x="200" y="370" font-family="Poppins,sans-serif" font-size="20" font-weight="700" fill="#1e1b4b" text-anchor="middle">Smartphone</text>
+</svg>

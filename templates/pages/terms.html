@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Terms & Conditions{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-8">
+  <h2 class="fw-bold mb-2">Terms &amp; Conditions</h2>
+  <p class="text-muted small mb-5">Last updated: January 1, 2024</p>
+  {% for section in [
+    ('Acceptance of Terms','By accessing and using WatsonMart, you accept and agree to be bound by the terms and provision of this agreement.'),
+    ('Use License','Permission is granted to temporarily use WatsonMart for personal, non-commercial purposes only. You may not modify or copy materials, use materials for commercial purposes, or attempt to reverse engineer any software.'),
+    ('Product Information','We strive to display our products as accurately as possible. However, we cannot guarantee that your computer monitor will accurately reflect the actual colors of products.'),
+    ('Pricing','Prices are subject to change without notice. We reserve the right to modify or discontinue products at any time.'),
+    ('Order Acceptance','We reserve the right to refuse or cancel any order for any reason, including limitations on quantities available, inaccuracies in product information, or problems identified by our credit and fraud avoidance department.'),
+    ('Limitation of Liability','WatsonMart shall not be liable for any indirect, incidental, special, or consequential damages resulting from your use of the service.'),
+    ('Governing Law','These terms shall be governed by and construed in accordance with the laws of the State of California, without regard to its conflict of law provisions.'),
+  ] %}
+  <h5 class="fw-bold mt-4 mb-2">{{ section[0] }}</h5>
+  <p class="text-muted">{{ section[1] }}</p>
+  {% endfor %}
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}About Us{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 text-center mb-5">
+      <span class="section-badge">Our Story</span>
+      <h2 class="section-title">About WatsonMart</h2>
+      <p class="text-muted lead">We are a modern e-commerce platform built with love and technology to bring you the best shopping experience.</p>
+    </div>
+  </div>
+  <div class="row g-4 align-items-center mb-5">
+    <div class="col-md-6">
+      <h3 class="fw-bold mb-3">Our Mission</h3>
+      <p class="text-muted">WatsonMart was founded with a simple mission — to make quality products accessible to everyone at fair prices. We believe that great shopping experiences should be simple, trustworthy, and enjoyable.</p>
+      <p class="text-muted">Our platform connects thousands of customers with top-quality products across multiple categories, backed by a reliable supply chain and outstanding customer support.</p>
+      <div class="row g-3 mt-2">
+        {% for item in [('50K+','Products'),('120K+','Happy Customers'),('4.9★','Average Rating'),('99%','Satisfaction')] %}
+        <div class="col-6"><div class="card border-0 bg-light-subtle p-3 text-center rounded-3"><div class="fw-bold fs-4 text-primary">{{ item[0] }}</div><div class="text-muted small">{{ item[1] }}</div></div></div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-md-6 text-center">
+      <img src="{{ url_for('static', filename='images/about.jpg') }}" onerror="this.src='https://placehold.co/500x400/6366f1/ffffff?text=WatsonMart'" class="img-fluid rounded-4 shadow" alt="About WatsonMart">
+    </div>
+  </div>
+  <div class="row g-4">
+    {% for item in [{'icon':'bi-award','title':'Quality Guaranteed','desc':'Every product is verified for quality before listing.'},{'icon':'bi-headset','title':'24/7 Support','desc':'Our support team is always here to help you.'},{'icon':'bi-truck','title':'Fast Delivery','desc':'We ensure your orders reach you on time.'},{'icon':'bi-shield-check','title':'Secure Shopping','desc':'Your data and payments are always protected.'}] %}
+    <div class="col-md-6 col-lg-3">
+      <div class="card border-0 shadow-sm h-100 text-center p-4">
+        <i class="bi {{ item.icon }} fs-1 text-primary mb-3 d-block"></i>
+        <h5 class="fw-bold">{{ item.title }}</h5>
+        <p class="text-muted small mb-0">{{ item.desc }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

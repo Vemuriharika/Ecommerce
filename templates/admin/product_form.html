@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="row g-4">
+    <div class="col-lg-2 col-md-3">{% include "admin/_sidebar.html" %}</div>
+    <div class="col-lg-10 col-md-9">
+      <div class="d-flex align-items-center gap-2 mb-4">
+        <a href="{{ url_for('admin.products') }}" class="btn btn-sm btn-outline-secondary rounded-pill"><i class="bi bi-arrow-left me-1"></i>Back</a>
+        <h4 class="fw-bold mb-0">{{ title }}</h4>
+      </div>
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <form action="" method="POST" enctype="multipart/form-data" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label fw-semibold">Product Name *</label>
+                {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="e.g. Premium Wireless Headphones") }}
+                {% for e in form.name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Category *</label>
+                {{ form.category_id(class="form-select") }}
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Short Description</label>
+                {{ form.short_desc(class="form-control", placeholder="One-line summary") }}
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Full Description *</label>
+                {{ form.description(class="form-control", rows="6") }}
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Specifications (JSON format)</label>
+                {{ form.specifications(class="form-control font-monospace", rows="4", placeholder='{"Color": "Black", "Weight": "250g"}') }}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Price ($) *</label>
+                {{ form.price(class="form-control" + (" is-invalid" if form.price.errors else ""), placeholder="0.00") }}
+                {% for e in form.price.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Compare Price ($)</label>
+                {{ form.compare_price(class="form-control", placeholder="0.00 (MRP)") }}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Cost Price ($)</label>
+                {{ form.cost_price(class="form-control", placeholder="0.00") }}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">SKU</label>
+                {{ form.sku(class="form-control", placeholder="e.g. PROD-001") }}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Stock *</label>
+                {{ form.stock(class="form-control") }}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Weight (kg)</label>
+                {{ form.weight(class="form-control", placeholder="0.0") }}
+              </div>
+              <!-- Flags -->
+              <div class="col-12">
+                <div class="d-flex flex-wrap gap-4">
+                  <div class="form-check">{{ form.is_active(class="form-check-input") }}<label class="form-check-label">Active</label></div>
+                  <div class="form-check">{{ form.is_featured(class="form-check-input") }}<label class="form-check-label">Featured</label></div>
+                  <div class="form-check">{{ form.is_bestseller(class="form-check-input") }}<label class="form-check-label">Bestseller</label></div>
+                  <div class="form-check">{{ form.is_new_arrival(class="form-check-input") }}<label class="form-check-label">New Arrival</label></div>
+                </div>
+              </div>
+              <!-- Images -->
+              <div class="col-12">
+                <label class="form-label fw-semibold">Product Images</label>
+                <input type="file" name="images" class="form-control" accept="image/*" multiple>
+                <div class="form-text">Select multiple images. First image will be primary.</div>
+              </div>
+              {% if product %}
+              <div class="col-12">
+                <div class="d-flex flex-wrap gap-2">
+                  {% for img in product.images.all() %}
+                  <div class="position-relative">
+                    <img src="{{ url_for('static', filename=img.image_url) }}"
+                         width="80" height="80" class="rounded-2 border" style="object-fit:cover;">
+                    <button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0 rounded-circle p-0"
+                            style="width:20px;height:20px;font-size:.6rem;"
+                            onclick="deleteImage({{ img.id }}, {{ product.id }}, this)">×</button>
+                    {% if img.is_primary %}<span class="badge bg-primary position-absolute bottom-0 start-0 m-1" style="font-size:.6rem;">Primary</span>{% endif %}
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+              {% endif %}
+            </div>
+            <div class="mt-4">
+              <button type="submit" class="btn btn-primary rounded-pill px-4">{{ action }} Product</button>
+              <a href="{{ url_for('admin.products') }}" class="btn btn-outline-secondary rounded-pill px-4 ms-2">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function deleteImage(imgId, productId, btn) {
+  if (!confirm('Delete this image?')) return;
+  const fd = new FormData();
+  fd.append('csrf_token', '{{ csrf_token() }}');
+  fetch(`/admin/products/${productId}/image/${imgId}/delete`, {method:'POST', body:fd})
+    .then(r => r.json()).then(d => { if (d.success) btn.closest('.position-relative').remove(); });
+}
+</script>
+{% endblock %}

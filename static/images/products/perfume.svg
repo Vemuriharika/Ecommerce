@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fdf4ff" rx="20"/>
+  <!-- Bottle body -->
+  <rect x="145" y="150" width="110" height="170" rx="20" fill="#7c3aed"/>
+  <rect x="151" y="156" width="98" height="158" rx="16" fill="#6d28d9"/>
+  <!-- Label -->
+  <rect x="158" y="185" width="84" height="100" rx="8" fill="white" opacity="0.15"/>
+  <text x="200" y="218" font-family="serif" font-size="11" fill="white" text-anchor="middle" font-style="italic">Essence</text>
+  <text x="200" y="238" font-family="serif" font-size="18" fill="#fde68a" text-anchor="middle" font-weight="bold">NOIR</text>
+  <text x="200" y="256" font-family="serif" font-size="8" fill="#e9d5ff" text-anchor="middle">EAU DE PARFUM</text>
+  <text x="200" y="270" font-family="serif" font-size="8" fill="#e9d5ff" text-anchor="middle">50 ML</text>
+  <!-- Neck -->
+  <rect x="178" y="118" width="44" height="36" rx="8" fill="#5b21b6"/>
+  <!-- Nozzle -->
+  <rect x="186" y="96" width="28" height="26" rx="5" fill="#7c3aed"/>
+  <rect x="182" y="100" width="36" height="10" rx="4" fill="#4c1d95"/>
+  <!-- Spray -->
+  <path d="M218 103 Q240 95 248 103" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M218 108 Q245 100 255 110" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <!-- Highlight -->
+  <rect x="228" y="162" width="8" height="90" rx="4" fill="white" opacity="0.2"/>
+  <!-- Cap -->
+  <rect x="162" y="148" width="76" height="12" rx="4" fill="#4c1d95"/>
+  <text x="200" y="375" font-family="Poppins,sans-serif" font-size="20" font-weight="700" fill="#4a044e" text-anchor="middle">Luxury Perfume</text>
+</svg>

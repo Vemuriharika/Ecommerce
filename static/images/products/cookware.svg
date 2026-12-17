@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fff7ed" rx="20"/>
+  <!-- Large pot -->
+  <ellipse cx="200" cy="270" rx="120" ry="18" fill="#78350f" opacity="0.3"/>
+  <path d="M80 160 Q80 290 200 290 Q320 290 320 160 Z" fill="#c2410c"/>
+  <path d="M80 160 L320 160" fill="none"/>
+  <ellipse cx="200" cy="160" rx="120" ry="22" fill="#dc2626"/>
+  <!-- Lid -->
+  <ellipse cx="200" cy="145" rx="118" ry="20" fill="#b91c1c"/>
+  <ellipse cx="200" cy="142" rx="100" ry="16" fill="#dc2626"/>
+  <rect x="183" y="118" width="34" height="28" rx="10" fill="#7f1d1d"/>
+  <ellipse cx="200" cy="118" rx="17" ry="8" fill="#991b1b"/>
+  <!-- Handles -->
+  <path d="M80 180 Q50 180 50 200 Q50 220 80 220" fill="none" stroke="#7f1d1d" stroke-width="16" stroke-linecap="round"/>
+  <path d="M320 180 Q350 180 350 200 Q350 220 320 220" fill="none" stroke="#7f1d1d" stroke-width="16" stroke-linecap="round"/>
+  <!-- Shine on pot -->
+  <ellipse cx="155" cy="200" rx="16" ry="40" fill="white" opacity="0.15" transform="rotate(-20 155 200)"/>
+  <!-- Small pan -->
+  <ellipse cx="310" cy="310" rx="55" ry="10" fill="#78350f" opacity="0.2"/>
+  <path d="M258 275 Q258 320 310 320 Q362 320 362 275 Z" fill="#ea580c"/>
+  <ellipse cx="310" cy="275" rx="52" ry="10" fill="#f97316"/>
+  <path d="M258 284 Q220 284 210 295 Q205 305 220 308 L258 300" fill="none" stroke="#7f1d1d" stroke-width="10" stroke-linecap="round"/>
+  <text x="200" y="388" font-family="Poppins,sans-serif" font-size="18" font-weight="700" fill="#7c2d12" text-anchor="middle">Premium Cookware Set</text>
+</svg>

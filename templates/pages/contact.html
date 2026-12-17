@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Contact Us{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 text-center mb-5">
+      <span class="section-badge">Get In Touch</span>
+      <h2 class="section-title">Contact Us</h2>
+      <p class="text-muted">Have questions? We'd love to hear from you.</p>
+    </div>
+  </div>
+  <div class="row g-5">
+    <div class="col-md-5">
+      {% for item in [('bi-geo-alt-fill','Our Office','123 Commerce Street, Silicon Valley, CA 94025'),('bi-telephone-fill','Phone','+1 (800) 123-4567'),('bi-envelope-fill','Email','support@watsonmart.com'),('bi-clock-fill','Hours','Mon–Fri: 9AM – 6PM EST')] %}
+      <div class="d-flex align-items-start gap-3 mb-4">
+        <div class="contact-icon-wrap p-3 bg-primary-soft rounded-3 flex-shrink-0"><i class="bi {{ item[0] }} text-primary fs-4"></i></div>
+        <div><div class="fw-semibold mb-1">{{ item[1] }}</div><div class="text-muted small">{{ item[2] }}</div></div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="col-md-7">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+          <form action="{{ url_for('main.contact') }}" method="POST" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label fw-semibold">Your Name</label>{{ form.name(class="form-control" + (" is-invalid" if form.name.errors else "")) }}{% for e in form.name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}</div>
+              <div class="col-md-6"><label class="form-label fw-semibold">Email Address</label>{{ form.email(class="form-control" + (" is-invalid" if form.email.errors else "")) }}{% for e in form.email.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}</div>
+              <div class="col-12"><label class="form-label fw-semibold">Subject</label>{{ form.subject(class="form-control") }}</div>
+              <div class="col-12"><label class="form-label fw-semibold">Message</label>{{ form.message(class="form-control", rows="5") }}</div>
+              <div class="col-12"><button type="submit" class="btn btn-primary rounded-pill px-4"><i class="bi bi-send me-2"></i>Send Message</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

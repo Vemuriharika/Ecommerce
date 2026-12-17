@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="row g-4">
+    <!-- Sidebar -->
+    <div class="col-lg-2 col-md-3">
+      {% include "admin/_sidebar.html" %}
+    </div>
+    <!-- Main -->
+    <div class="col-lg-10 col-md-9">
+      <h4 class="fw-bold mb-4"><i class="bi bi-speedometer2 me-2 text-primary"></i>Admin Dashboard</h4>
+
+      <!-- Stats Cards -->
+      <div class="row g-3 mb-5">
+        {% for item in [
+          {'icon':'bi-people-fill','color':'primary','label':'Total Users','value': total_users},
+          {'icon':'bi-bag-fill','color':'success','label':'Products','value': total_products},
+          {'icon':'bi-receipt','color':'warning','label':'Total Orders','value': total_orders},
+          {'icon':'bi-currency-dollar','color':'info','label':'Revenue','value': '$' ~ "%.2f"|format(total_revenue)},
+        ] %}
+        <div class="col-6 col-md-3">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center gap-3 p-3">
+              <div class="stat-icon-wrap bg-{{ item.color }}-subtle p-3 rounded-3">
+                <i class="bi {{ item.icon }} text-{{ item.color }} fs-3"></i>
+              </div>
+              <div>
+                <div class="fw-bold fs-4">{{ item.value }}</div>
+                <div class="text-muted small">{{ item.label }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="row g-4">
+        <!-- Recent Orders -->
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center pt-3">
+              <h6 class="fw-bold mb-0">Recent Orders</h6>
+              <a href="{{ url_for('admin.orders') }}" class="btn btn-sm btn-link text-primary p-0">View All</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0 align-middle small">
+                <thead class="table-light"><tr><th>Order #</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+                <tbody>
+                  {% for order in recent_orders %}
+                  <tr>
+                    <td><a href="{{ url_for('admin.order_detail', order_id=order.id) }}" class="text-primary fw-semibold font-monospace">{{ order.order_number }}</a></td>
+                    <td>{{ order.user.full_name }}</td>
+                    <td>${{ "%.2f"|format(order.grand_total|float) }}</td>
+                    <td><span class="badge bg-{{ order.status_badge }}-subtle text-{{ order.status_badge }} text-capitalize">{{ order.status }}</span></td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <!-- Top Products -->
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-3">
+              <h6 class="fw-bold mb-0">Top Selling Products</h6>
+            </div>
+            <div class="card-body p-0">
+              {% for p in top_products %}
+              <div class="d-flex align-items-center gap-3 p-3 border-bottom">
+                <img src="{{ url_for('static', filename=p.primary_image) }}"
+                     onerror="this.src='https://placehold.co/40x40/f8f9fa/6c757d?text=p'"
+                     width="40" height="40" class="rounded-2" style="object-fit:cover;">
+                <div class="flex-grow-1">
+                  <div class="fw-semibold small text-truncate">{{ p.name }}</div>
+                  <div class="text-muted" style="font-size:.72rem;">{{ p.sale_count }} sold · ${{ "%.2f"|format(p.price|float) }}</div>
+                </div>
+                <a href="{{ url_for('admin.edit_product', product_id=p.id) }}" class="btn btn-sm btn-outline-secondary rounded-pill">Edit</a>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

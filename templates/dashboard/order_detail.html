@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-3">{% include "dashboard/_sidebar.html" %}</div>
+    <div class="col-lg-9">
+      <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+        <h4 class="fw-bold mb-0"><i class="bi bi-receipt me-2 text-primary"></i>Order #{{ order.order_number }}</h4>
+        <div class="d-flex gap-2 align-items-center">
+          <span class="badge bg-{{ order.status_badge }}-subtle text-{{ order.status_badge }} text-capitalize fs-6 px-3 py-2">{{ order.status }}</span>
+          {% if order.status in ['pending','confirmed'] %}
+          <form action="{{ url_for('main.cancel_order', order_id=order.id) }}" method="POST" onsubmit="return confirm('Cancel this order?')">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-sm btn-outline-danger rounded-pill">Cancel Order</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-8">
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+              <h6 class="fw-bold mb-3">Order Items</h6>
+              {% for item in order.items %}
+              <div class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
+                <img src="{{ url_for('static', filename=item.product.primary_image if item.product else 'images/default_product.jpg') }}"
+                     onerror="this.src='https://placehold.co/60x60/f8f9fa/6c757d?text=p'"
+                     width="60" height="60" class="rounded-3" style="object-fit:cover;">
+                <div class="flex-grow-1">
+                  <div class="fw-semibold">{{ item.product_name }}</div>
+                  <div class="text-muted small">SKU: {{ item.product_sku or 'N/A' }} · Qty: {{ item.quantity }}</div>
+                </div>
+                <div class="fw-bold">${{ "%.2f"|format(item.line_total|float) }}</div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Shipping Info -->
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="fw-bold mb-3"><i class="bi bi-truck me-2 text-primary"></i>Shipping Address</h6>
+              <p class="mb-0 text-muted">
+                {{ order.ship_name }}<br>{{ order.ship_address }}, {{ order.ship_city }}, {{ order.ship_state }} {{ order.ship_zip }}<br>
+                {{ order.ship_country }}<br>{{ order.ship_phone }}
+              </p>
+              {% if order.tracking_number %}
+              <div class="mt-2 alert alert-info py-2">
+                <i class="bi bi-truck me-2"></i>Tracking: <strong>{{ order.tracking_number }}</strong>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="fw-bold mb-3">Order Summary</h6>
+              <div class="d-flex justify-content-between mb-1 small"><span class="text-muted">Subtotal</span><span>${{ "%.2f"|format(order.subtotal|float) }}</span></div>
+              <div class="d-flex justify-content-between mb-1 small"><span class="text-muted">Shipping</span><span>${{ "%.2f"|format(order.shipping_cost|float) }}</span></div>
+              <div class="d-flex justify-content-between mb-1 small"><span class="text-muted">Tax</span><span>${{ "%.2f"|format(order.tax_amount|float) }}</span></div>
+              {% if order.discount_amount > 0 %}
+              <div class="d-flex justify-content-between mb-1 small text-success"><span>Discount</span><span>-${{ "%.2f"|format(order.discount_amount|float) }}</span></div>
+              {% endif %}
+              <hr>
+              <div class="d-flex justify-content-between fw-bold"><span>Total</span><span class="text-primary">${{ "%.2f"|format(order.grand_total|float) }}</span></div>
+              <hr>
+              <div class="small text-muted">
+                <div><strong>Payment:</strong> {{ order.payment_method|upper }}</div>
+                <div><strong>Status:</strong> {{ order.payment_status|capitalize }}</div>
+                <div><strong>Ordered:</strong> {{ order.created_at.strftime('%b %d, %Y at %H:%M') }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

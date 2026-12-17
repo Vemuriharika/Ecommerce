@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="fw-bold mb-4"><i class="bi bi-credit-card me-2 text-primary"></i>Checkout</h2>
+
+  <!-- Steps Indicator -->
+  <div class="checkout-steps d-flex align-items-center justify-content-center gap-3 mb-5">
+    <div class="step completed"><div class="step-circle">1</div><div class="step-label">Cart</div></div>
+    <div class="step-line"></div>
+    <div class="step active"><div class="step-circle">2</div><div class="step-label">Checkout</div></div>
+    <div class="step-line"></div>
+    <div class="step"><div class="step-circle">3</div><div class="step-label">Confirmation</div></div>
+  </div>
+
+  <form action="{{ url_for('cart.checkout') }}" method="POST" id="checkoutForm">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-4">
+
+      <!-- ── Shipping & Payment ─────────────────────────────────── -->
+      <div class="col-lg-8">
+        <!-- Saved Addresses -->
+        {% if addresses %}
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3"><i class="bi bi-house me-2 text-primary"></i>Saved Addresses</h5>
+            <div class="row g-3">
+              {% for addr in addresses %}
+              <div class="col-md-6">
+                <div class="address-select-card p-3 border rounded-3 cursor-pointer {{ 'border-primary' if addr.is_default }}"
+                     onclick="fillAddress({{ addr.id }}, '{{ addr.full_name }}', '{{ addr.phone }}', '{{ addr.address_line1 }}', '{{ addr.city }}', '{{ addr.state }}', '{{ addr.zip_code }}', '{{ addr.country }}')">
+                  <div class="d-flex align-items-start gap-2">
+                    <i class="bi bi-geo-alt-fill text-primary mt-1"></i>
+                    <div>
+                      <div class="fw-semibold small">{{ addr.full_name }} <span class="badge bg-light text-dark">{{ addr.label }}</span></div>
+                      <div class="text-muted small">{{ addr.address_line1 }}, {{ addr.city }}, {{ addr.state }} {{ addr.zip_code }}</div>
+                      <div class="text-muted small">{{ addr.country }}</div>
+                      <div class="text-muted small">{{ addr.phone }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Shipping Details -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3"><i class="bi bi-truck me-2 text-primary"></i>Shipping Address</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full Name *</label>
+                {{ form.ship_name(class="form-control" + (" is-invalid" if form.ship_name.errors else "")) }}
+                {% for e in form.ship_name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone *</label>
+                {{ form.ship_phone(class="form-control" + (" is-invalid" if form.ship_phone.errors else "")) }}
+                {% for e in form.ship_phone.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+              <div class="col-12">
+                <label class="form-label">Street Address *</label>
+                {{ form.ship_address(class="form-control" + (" is-invalid" if form.ship_address.errors else "")) }}
+                {% for e in form.ship_address.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">City *</label>
+                {{ form.ship_city(class="form-control" + (" is-invalid" if form.ship_city.errors else "")) }}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">State *</label>
+                {{ form.ship_state(class="form-control" + (" is-invalid" if form.ship_state.errors else "")) }}
+              </div>
+              <div class="col-md-2">
+                <label class="form-label">ZIP *</label>
+                {{ form.ship_zip(class="form-control" + (" is-invalid" if form.ship_zip.errors else "")) }}
+              </div>
+              <div class="col-md-2">
+                <label class="form-label">Country *</label>
+                {{ form.ship_country(class="form-control" + (" is-invalid" if form.ship_country.errors else "")) }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3"><i class="bi bi-credit-card me-2 text-primary"></i>Payment Method</h5>
+            <div class="row g-3">
+              {% for val, label in form.payment_method.choices %}
+              <div class="col-md-6">
+                <label class="payment-option p-3 border rounded-3 d-flex align-items-center gap-3 cursor-pointer {{ 'border-primary bg-primary-soft' if val == 'stripe' }}">
+                  <input type="radio" name="payment_method" value="{{ val }}" class="form-check-input mt-0" {{ 'checked' if val == 'stripe' }}>
+                  <div>
+                    <div class="fw-semibold small">
+                      {% if val == 'stripe' %}<i class="bi bi-credit-card text-primary me-2"></i>
+                      {% elif val == 'paypal' %}<i class="bi bi-paypal text-primary me-2"></i>
+                      {% elif val == 'razorpay' %}<i class="bi bi-bank text-primary me-2"></i>
+                      {% else %}<i class="bi bi-cash-coin text-success me-2"></i>{% endif %}
+                      {{ label }}
+                    </div>
+                    {% if val == 'stripe' %}<div class="text-muted" style="font-size:.72rem;">Visa, Mastercard, Amex</div>{% endif %}
+                    {% if val == 'paypal' %}<div class="text-muted" style="font-size:.72rem;">Pay with your PayPal balance</div>{% endif %}
+                    {% if val == 'cod' %}<div class="text-muted" style="font-size:.72rem;">Pay when delivered</div>{% endif %}
+                  </div>
+                </label>
+              </div>
+              {% endfor %}
+            </div>
+
+            <!-- Stripe Card Element Placeholder -->
+            <div id="stripe-element-wrap" class="mt-3" style="display:none;">
+              <div class="border rounded-3 p-3 bg-light-subtle">
+                <div id="card-element" class="p-2">
+                  <!-- Stripe.js will mount here in production -->
+                  <div class="text-muted small d-flex align-items-center gap-2">
+                    <i class="bi bi-credit-card fs-4 text-primary"></i>
+                    <span>Card details would be collected here via Stripe.js (integration placeholder)</span>
+                  </div>
+                </div>
+              </div>
+              <small class="text-muted mt-1 d-block">
+                <i class="bi bi-lock-fill text-success me-1"></i> Your payment info is encrypted and secure.
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-2"><i class="bi bi-chat-left-text me-2 text-muted"></i>Order Notes (Optional)</h6>
+            {{ form.notes(class="form-control", rows="3", placeholder="Special instructions for delivery…") }}
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Order Summary ──────────────────────────────────────── -->
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm sticky-top" style="top:80px;">
+          <div class="card-body p-4">
+            <h5 class="fw-bold mb-3">Order Summary</h5>
+            <!-- Items -->
+            <div class="order-items-list mb-3" style="max-height:200px;overflow-y:auto;">
+              {% for item in items %}
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <img src="{{ url_for('static', filename=item.product.primary_image) }}"
+                     onerror="this.src='https://placehold.co/44x44/f8f9fa/6c757d?text=p'"
+                     width="44" height="44" class="rounded-2" style="object-fit:cover;">
+                <div class="flex-grow-1 min-w-0">
+                  <div class="small fw-semibold text-truncate">{{ item.product.name }}</div>
+                  <div class="text-muted" style="font-size:.72rem;">Qty: {{ item.quantity }}</div>
+                </div>
+                <span class="small fw-bold">${{ "%.2f"|format(item.line_total) }}</span>
+              </div>
+              {% endfor %}
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between mb-2 small">
+              <span class="text-muted">Subtotal</span><span>${{ "%.2f"|format(totals.subtotal) }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 small">
+              <span class="text-muted">Shipping</span>
+              <span>{% if totals.shipping == 0 %}<span class="text-success">Free</span>{% else %}${{ "%.2f"|format(totals.shipping) }}{% endif %}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 small">
+              <span class="text-muted">Tax (8%)</span><span>${{ "%.2f"|format(totals.tax) }}</span>
+            </div>
+            {% if totals.discount > 0 %}
+            <div class="d-flex justify-content-between mb-2 small text-success">
+              <span>Discount</span><span>-${{ "%.2f"|format(totals.discount) }}</span>
+            </div>
+            {% endif %}
+            <hr>
+            <div class="d-flex justify-content-between fw-bold fs-5 mb-4">
+              <span>Total</span>
+              <span class="text-primary">${{ "%.2f"|format(totals.grand) }}</span>
+            </div>
+            <button type="submit" class="btn btn-success w-100 btn-lg rounded-pill" id="placeOrderBtn">
+              <i class="bi bi-bag-check me-2"></i>Place Order
+            </button>
+            <div class="mt-3 text-center">
+              <small class="text-muted"><i class="bi bi-shield-lock-fill text-success me-1"></i>100% Secure Checkout</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Fill address from saved card
+function fillAddress(id, name, phone, addr, city, state, zip, country) {
+  document.querySelector('[name=ship_name]').value    = name;
+  document.querySelector('[name=ship_phone]').value   = phone;
+  document.querySelector('[name=ship_address]').value = addr;
+  document.querySelector('[name=ship_city]').value    = city;
+  document.querySelector('[name=ship_state]').value   = state;
+  document.querySelector('[name=ship_zip]').value     = zip;
+  document.querySelector('[name=ship_country]').value = country;
+  document.querySelectorAll('.address-select-card').forEach(c => c.classList.remove('border-primary'));
+  event.currentTarget.classList.add('border-primary');
+}
+// Show Stripe element when Stripe radio selected
+document.querySelectorAll('[name=payment_method]').forEach(r => {
+  r.addEventListener('change', () => {
+    document.getElementById('stripe-element-wrap').style.display = r.value === 'stripe' ? '' : 'none';
+  });
+});
+// Loading state on submit
+document.getElementById('checkoutForm').addEventListener('submit', () => {
+  const btn = document.getElementById('placeOrderBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Placing Order…';
+});
+</script>
+{% endblock %}

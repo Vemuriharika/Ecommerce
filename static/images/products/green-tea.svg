@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f0fdf4" rx="20"/>
+  <!-- Box -->
+  <rect x="110" y="90" width="180" height="220" rx="12" fill="#166534"/>
+  <rect x="118" y="98" width="164" height="204" rx="8" fill="#15803d"/>
+  <!-- Label area -->
+  <rect x="126" y="120" width="148" height="150" rx="6" fill="#dcfce7"/>
+  <!-- Tea leaves deco -->
+  <ellipse cx="200" cy="165" rx="25" ry="12" fill="#16a34a" transform="rotate(-30 200 165)"/>
+  <ellipse cx="200" cy="165" rx="25" ry="12" fill="#22c55e" transform="rotate(30 200 165)"/>
+  <ellipse cx="200" cy="155" rx="18" ry="9" fill="#4ade80" transform="rotate(0 200 155)"/>
+  <!-- Label text -->
+  <text x="200" y="208" font-family="sans-serif" font-size="11" fill="#14532d" text-anchor="middle" font-weight="bold">ORGANIC</text>
+  <text x="200" y="222" font-family="sans-serif" font-size="16" fill="#166534" text-anchor="middle" font-weight="900">GREEN TEA</text>
+  <text x="200" y="238" font-family="sans-serif" font-size="9" fill="#4b7c59" text-anchor="middle">100 Tea Bags</text>
+  <text x="200" y="254" font-family="sans-serif" font-size="8" fill="#6b7280" text-anchor="middle">USDA CERTIFIED ORGANIC</text>
+  <!-- USDA badge -->
+  <circle cx="200" cy="276" r="14" fill="#166534"/>
+  <text x="200" y="279" font-family="sans-serif" font-size="7" fill="white" text-anchor="middle" font-weight="bold">USDA</text>
+  <!-- Steam from top -->
+  <path d="M175 90 Q168 70 175 55" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M200 88 Q193 68 200 53" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M225 90 Q218 70 225 55" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <text x="200" y="370" font-family="Poppins,sans-serif" font-size="18" font-weight="700" fill="#14532d" text-anchor="middle">Organic Green Tea</text>
+</svg>

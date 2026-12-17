@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-3">{% include "dashboard/_sidebar.html" %}</div>
+    <div class="col-lg-9">
+      <h4 class="fw-bold mb-4"><i class="bi bi-box-seam me-2 text-primary"></i>My Orders</h4>
+      {% if pagination.items %}
+      <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+              <tr><th>Order #</th><th>Date</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+              {% for order in pagination.items %}
+              <tr>
+                <td class="fw-semibold font-monospace">{{ order.order_number }}</td>
+                <td class="text-muted small">{{ order.created_at.strftime('%b %d, %Y') }}</td>
+                <td>{{ order.items.count() }}</td>
+                <td class="fw-semibold">${{ "%.2f"|format(order.grand_total|float) }}</td>
+                <td><span class="badge bg-light text-dark text-capitalize border">{{ order.payment_method }}</span></td>
+                <td><span class="badge bg-{{ order.status_badge }}-subtle text-{{ order.status_badge }} text-capitalize">{{ order.status }}</span></td>
+                <td>
+                  <a href="{{ url_for('main.order_detail', order_id=order.id) }}" class="btn btn-sm btn-outline-primary rounded-pill">View</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% if pagination.pages > 1 %}
+      <nav class="mt-4 d-flex justify-content-center">
+        <ul class="pagination pagination-sm">
+          {% for p in pagination.iter_pages() %}
+          {% if p %}
+          <li class="page-item {{ 'active' if p == pagination.page }}">
+            <a class="page-link" href="{{ url_for('main.my_orders', page=p) }}">{{ p }}</a>
+          </li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+      </nav>
+      {% endif %}
+      {% else %}
+      <div class="text-center py-5">
+        <i class="bi bi-box display-1 text-muted opacity-25 mb-3 d-block"></i>
+        <h5>No orders yet</h5>
+        <a href="{{ url_for('main.products') }}" class="btn btn-primary rounded-pill mt-2">Shop Now</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

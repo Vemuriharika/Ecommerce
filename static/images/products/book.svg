@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fefce8" rx="20"/>
+  <!-- Book body -->
+  <rect x="100" y="70" width="200" height="270" rx="8" fill="#1e3a5f"/>
+  <!-- Spine -->
+  <rect x="100" y="70" width="28" height="270" rx="8" fill="#1e40af"/>
+  <!-- Pages -->
+  <rect x="128" y="70" width="172" height="270" rx="4" fill="#f8fafc"/>
+  <rect x="128" y="70" width="172" height="270" rx="4" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Content lines -->
+  <g fill="#cbd5e1">
+    <rect x="148" y="110" width="132" height="8" rx="4"/>
+    <rect x="148" y="128" width="120" height="6" rx="3"/>
+    <rect x="148" y="144" width="132" height="6" rx="3"/>
+    <rect x="148" y="160" width="108" height="6" rx="3"/>
+    <rect x="148" y="185" width="132" height="6" rx="3"/>
+    <rect x="148" y="201" width="124" height="6" rx="3"/>
+    <rect x="148" y="217" width="132" height="6" rx="3"/>
+    <rect x="148" y="233" width="96" height="6" rx="3"/>
+    <rect x="148" y="258" width="132" height="6" rx="3"/>
+    <rect x="148" y="274" width="114" height="6" rx="3"/>
+  </g>
+  <!-- Title on cover background bar -->
+  <rect x="128" y="86" width="172" height="18" rx="4" fill="#1d4ed8" opacity="0.15"/>
+  <text x="214" y="98" font-family="sans-serif" font-size="9" fill="#1e3a5f" text-anchor="middle" font-weight="bold">CLEAN CODE</text>
+  <!-- Author label -->
+  <rect x="148" y="300" width="132" height="22" rx="4" fill="#dbeafe"/>
+  <text x="214" y="315" font-family="sans-serif" font-size="9" fill="#1e3a5f" text-anchor="middle">Robert C. Martin</text>
+  <text x="200" y="375" font-family="Poppins,sans-serif" font-size="20" font-weight="700" fill="#1e3a5f" text-anchor="middle">Clean Code Handbook</text>
+</svg>

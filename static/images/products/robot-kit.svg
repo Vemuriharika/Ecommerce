@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f0f9ff" rx="20"/>
+  <!-- Body -->
+  <rect x="140" y="160" width="120" height="110" rx="14" fill="#3b82f6"/>
+  <rect x="148" y="168" width="104" height="94" rx="10" fill="#2563eb"/>
+  <!-- Chest panel -->
+  <rect x="160" y="180" width="80" height="50" rx="6" fill="#1d4ed8"/>
+  <circle cx="180" cy="200" r="8" fill="#22c55e"/>
+  <circle cx="200" cy="200" r="8" fill="#f59e0b"/>
+  <circle cx="220" cy="200" r="8" fill="#ef4444"/>
+  <rect x="168" y="218" width="64" height="6" rx="3" fill="#3b82f6"/>
+  <!-- Head -->
+  <rect x="155" y="100" width="90" height="65" rx="14" fill="#60a5fa"/>
+  <rect x="163" y="108" width="74" height="49" rx="10" fill="#3b82f6"/>
+  <!-- Eyes -->
+  <rect x="172" y="118" width="22" height="16" rx="5" fill="white"/>
+  <rect x="206" y="118" width="22" height="16" rx="5" fill="white"/>
+  <circle cx="183" cy="126" r="5" fill="#1e3a8a"/>
+  <circle cx="217" cy="126" r="5" fill="#1e3a8a"/>
+  <circle cx="185" cy="124" r="2" fill="white"/>
+  <circle cx="219" cy="124" r="2" fill="white"/>
+  <!-- Antenna -->
+  <line x1="200" y1="100" x2="200" y2="78" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="200" cy="74" r="7" fill="#f59e0b"/>
+  <!-- Arms -->
+  <rect x="88" y="168" width="52" height="22" rx="10" fill="#3b82f6"/>
+  <rect x="260" y="168" width="52" height="22" rx="10" fill="#3b82f6"/>
+  <circle cx="88" cy="179" r="12" fill="#60a5fa"/>
+  <circle cx="312" cy="179" r="12" fill="#60a5fa"/>
+  <!-- Legs -->
+  <rect x="155" y="268" width="34" height="52" rx="10" fill="#3b82f6"/>
+  <rect x="211" y="268" width="34" height="52" rx="10" fill="#3b82f6"/>
+  <rect x="153" y="308" width="38" height="16" rx="8" fill="#1d4ed8"/>
+  <rect x="209" y="308" width="38" height="16" rx="8" fill="#1d4ed8"/>
+  <text x="200" y="375" font-family="Poppins,sans-serif" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">STEM Robot Builder Kit</text>
+</svg>

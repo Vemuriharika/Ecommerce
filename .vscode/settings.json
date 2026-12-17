@@ -1,0 +1,20 @@
+{
+  "sqltools.connections": [
+    {
+      "mysqlOptions": {
+        "authProtocol": "xprotocol",
+        "enableSsl": "Disabled"
+      },
+      "ssh": "Disabled",
+      "previewLimit": 50,
+      "server": "localhost",
+      "port": 33060,
+      "driver": "MySQL",
+      "name": "MySql_Local",
+      "database": "ecommerce",
+      "username": "root",
+      "password": "kirt!pr!y@93",
+      "connectionTimeout": 60
+    }
+  ]
+}

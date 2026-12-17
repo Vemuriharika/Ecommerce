@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fff7ed" rx="20"/>
+  <!-- Dumbbell bar -->
+  <rect x="120" y="188" width="160" height="24" rx="8" fill="#374151"/>
+  <!-- Left weight -->
+  <rect x="68" y="155" width="52" height="90" rx="14" fill="#1f2937"/>
+  <rect x="74" y="161" width="40" height="78" rx="10" fill="#374151"/>
+  <!-- Right weight -->
+  <rect x="280" y="155" width="52" height="90" rx="14" fill="#1f2937"/>
+  <rect x="286" y="161" width="40" height="78" rx="10" fill="#374151"/>
+  <!-- Weight ridges left -->
+  <rect x="76" y="175" width="36" height="6" rx="3" fill="#4b5563"/>
+  <rect x="76" y="189" width="36" height="6" rx="3" fill="#4b5563"/>
+  <rect x="76" y="203" width="36" height="6" rx="3" fill="#4b5563"/>
+  <rect x="76" y="217" width="36" height="6" rx="3" fill="#4b5563"/>
+  <!-- Weight ridges right -->
+  <rect x="288" y="175" width="36" height="6" rx="3" fill="#4b5563"/>
+  <rect x="288" y="189" width="36" height="6" rx="3" fill="#4b5563"/>
+  <rect x="288" y="203" width="36" height="6" rx="3" fill="#4b5563"/>
+  <rect x="288" y="217" width="36" height="6" rx="3" fill="#4b5563"/>
+  <!-- Weight labels -->
+  <text x="94" y="204" font-family="sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="bold">10</text>
+  <text x="94" y="216" font-family="sans-serif" font-size="8" fill="#9ca3af" text-anchor="middle">KG</text>
+  <text x="306" y="204" font-family="sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="bold">10</text>
+  <text x="306" y="216" font-family="sans-serif" font-size="8" fill="#9ca3af" text-anchor="middle">KG</text>
+  <!-- Shine -->
+  <rect x="122" y="190" width="156" height="6" rx="3" fill="white" opacity="0.15"/>
+  <text x="200" y="370" font-family="Poppins,sans-serif" font-size="20" font-weight="700" fill="#7c2d12" text-anchor="middle">Fitness Dumbbell Set</text>
+</svg>

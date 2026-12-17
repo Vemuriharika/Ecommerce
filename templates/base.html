@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{% block meta_desc %}WatsonMart – Premium Online Shopping{% endblock %}">
+  <title>{% block title %}{{ title or 'Home' }}{% endblock %} | WatsonMart</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  <!-- AI Chat Widget CSS -->
+  <link href="{{ url_for('static', filename='css/chat-widget.css') }}" rel="stylesheet">
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+  <!-- ─── Loading Overlay ────────────────────────────────────────────────── -->
+  <div id="page-loader" class="page-loader">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- ─── Sticky Navbar ─────────────────────────────────────────────────── -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-custom shadow-sm" id="mainNavbar">
+    <div class="container">
+      <!-- Brand -->
+      <a class="navbar-brand fw-bold fs-4" href="{{ url_for('main.home') }}">
+        <i class="bi bi-bag-heart-fill text-primary me-1"></i>
+        <span class="brand-text">Watson<span class="text-primary">Mart</span></span>
+      </a>
+
+      <!-- Mobile controls -->
+      <div class="d-flex align-items-center d-lg-none gap-2 ms-auto me-2">
+        <a href="{{ url_for('cart.view_cart') }}" class="btn btn-sm btn-icon position-relative">
+          <i class="bi bi-bag fs-5"></i>
+          {% set cnt = cart_count() %}
+          {% if cnt > 0 %}
+          <span class="cart-badge badge rounded-pill bg-primary">{{ cnt }}</span>
+          {% endif %}
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <!-- Nav links -->
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <!-- Search Bar -->
+        <form class="d-flex mx-auto search-form" action="{{ url_for('main.search') }}" method="GET">
+          <div class="input-group search-group">
+            <input class="form-control search-input" type="search" name="q"
+                   placeholder="Search products, brands…"
+                   value="{{ request.args.get('q', '') }}"
+                   autocomplete="off" id="searchInput">
+            <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+          </div>
+          <!-- Autocomplete Dropdown -->
+          <div class="autocomplete-dropdown" id="autocompleteDropdown"></div>
+        </form>
+
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'main.home' }}"
+               href="{{ url_for('main.home') }}">Home</a>
+          </li>
+
+          <!-- Mega Menu: Products -->
+          <li class="nav-item dropdown mega-menu-item">
+            <a class="nav-link dropdown-toggle {{ 'active' if 'product' in (request.endpoint or '') }}"
+               href="{{ url_for('main.products') }}" role="button" data-bs-toggle="dropdown">
+              Products
+            </a>
+            <div class="dropdown-menu mega-menu shadow-lg border-0 p-3">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <h6 class="text-muted text-uppercase fw-semibold small mb-2">Browse By</h6>
+                  <a href="{{ url_for('main.products') }}" class="dropdown-item rounded"><i class="bi bi-grid me-2 text-primary"></i>All Products</a>
+                  <a href="{{ url_for('main.products', sort='newest') }}" class="dropdown-item rounded"><i class="bi bi-stars me-2 text-warning"></i>New Arrivals</a>
+                  <a href="{{ url_for('main.products', sort='popular') }}" class="dropdown-item rounded"><i class="bi bi-fire me-2 text-danger"></i>Best Sellers</a>
+                  <a href="{{ url_for('main.products', sort='rating') }}" class="dropdown-item rounded"><i class="bi bi-star-fill me-2 text-warning"></i>Top Rated</a>
+                  <a href="{{ url_for('main.products', sort='price_asc') }}" class="dropdown-item rounded"><i class="bi bi-tag me-2 text-success"></i>Sale / Deals</a>
+                </div>
+                <div class="col-md-8">
+                  <h6 class="text-muted text-uppercase fw-semibold small mb-2">Categories</h6>
+                  <div class="row g-1">
+                    {% for cat in categories[:8] %}
+                    <div class="col-6">
+                      <a href="{{ url_for('main.products', category=cat.slug) }}" class="dropdown-item rounded">
+                        <i class="{{ cat.icon }} me-2 text-primary"></i>{{ cat.name }}
+                      </a>
+                    </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'main.about' }}"
+               href="{{ url_for('main.about') }}">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'main.contact' }}"
+               href="{{ url_for('main.contact') }}">Contact</a>
+          </li>
+
+          <!-- Dark mode toggle -->
+          <li class="nav-item">
+            <button class="btn btn-sm btn-icon nav-link theme-toggle" id="themeToggle" title="Toggle theme">
+              <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+            </button>
+          </li>
+
+          <!-- Wishlist -->
+          {% if current_user.is_authenticated %}
+          <li class="nav-item">
+            <a class="btn btn-sm btn-icon nav-link position-relative" href="{{ url_for('main.wishlist') }}" title="Wishlist">
+              <i class="bi bi-heart fs-5"></i>
+            </a>
+          </li>
+          {% endif %}
+
+          <!-- Cart -->
+          <li class="nav-item">
+            <a href="{{ url_for('cart.view_cart') }}" class="btn btn-sm btn-icon nav-link position-relative" title="Cart">
+              <i class="bi bi-bag fs-5"></i>
+              {% set cnt = cart_count() %}
+              {% if cnt > 0 %}
+              <span class="cart-badge badge rounded-pill bg-primary">{{ cnt }}</span>
+              {% endif %}
+            </a>
+          </li>
+
+          <!-- ─── User Menu (authenticated) ───────────────────── -->
+          {% if current_user.is_authenticated %}
+          {# user_avatar_url() is a context-processor helper that reads
+             current_user.avatar_url (User model property) and resolves
+             it to a full static URL — falls back to default-avatar.png #}
+          {% set _src = user_avatar_url() %}
+          {% set _def = url_for('static', filename='images/default-avatar.png') %}
+          <li class="nav-item dropdown">
+
+            {# ── Toggle button ── #}
+            <a class="nav-link dropdown-toggle nav-avatar-toggle d-flex align-items-center gap-2"
+               href="#" role="button"
+               data-bs-toggle="dropdown"
+               aria-expanded="false"
+               aria-label="Account menu for {{ current_user.first_name }}">
+              <span class="nav-avatar-wrap">
+                <img src="{{ _src }}"
+                     onerror="this.onerror=null;this.src='{{ _def }}';"
+                     class="nav-avatar-img"
+                     width="40" height="40"
+                     alt="{{ current_user.first_name }}'s avatar">
+              </span>
+              <span class="d-none d-lg-inline fw-medium nav-avatar-name">
+                {{ current_user.first_name }}
+              </span>
+            </a>
+
+            {# ── Dropdown panel ── #}
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 nav-user-dropdown">
+
+              {# Header: mini-avatar + full name + email #}
+              <li>
+                <div class="nav-user-header px-3 py-2 d-flex align-items-center gap-2">
+                  <img src="{{ _src }}"
+                       onerror="this.onerror=null;this.src='{{ _def }}';"
+                       class="nav-avatar-img--sm flex-shrink-0"
+                       width="36" height="36"
+                       alt="{{ current_user.first_name }}">
+                  <div class="overflow-hidden">
+                    <div class="fw-semibold text-truncate" style="font-size:.88rem;">
+                      {{ current_user.full_name }}
+                    </div>
+                    <div class="text-muted text-truncate" style="font-size:.75rem;">
+                      {{ current_user.email }}
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li><hr class="dropdown-divider my-1"></li>
+
+              {# Menu items #}
+              <li>
+                <a class="dropdown-item" href="{{ url_for('main.edit_profile') }}">
+                  <i class="bi bi-person-circle me-2 text-primary"></i>My Profile
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="{{ url_for('main.my_orders') }}">
+                  <i class="bi bi-box-seam me-2 text-primary"></i>My Orders
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="{{ url_for('main.wishlist') }}">
+                  <i class="bi bi-heart me-2 text-primary"></i>Wishlist
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="{{ url_for('main.edit_profile') }}">
+                  <i class="bi bi-gear me-2 text-primary"></i>Settings
+                </a>
+              </li>
+
+              {% if current_user.is_admin %}
+              <li><hr class="dropdown-divider my-1"></li>
+              <li>
+                <a class="dropdown-item text-warning"
+                   href="{{ url_for('admin.dashboard') }}">
+                  <i class="bi bi-shield-lock me-2"></i>Admin Panel
+                </a>
+              </li>
+              {% endif %}
+
+              <li><hr class="dropdown-divider my-1"></li>
+              <li>
+                <a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}">
+                  <i class="bi bi-box-arrow-right me-2"></i>Logout
+                </a>
+              </li>
+
+            </ul>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a class="btn btn-outline-primary btn-sm rounded-pill px-3" href="{{ url_for('auth.login') }}">Sign In</a>
+          </li>
+          <li class="nav-item ms-1">
+            <a class="btn btn-primary btn-sm rounded-pill px-3" href="{{ url_for('auth.register') }}">Register</a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── Flash Messages ─────────────────────────────────────────────────── -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-container">
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show flash-alert" role="alert">
+      <i class="bi bi-{% if category == 'success' %}check-circle{% elif category == 'danger' %}exclamation-circle{% elif category == 'warning' %}exclamation-triangle{% else %}info-circle{% endif %}-fill me-2"></i>
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <!-- ─── Main Content ───────────────────────────────────────────────────── -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ─── Footer ────────────────────────────────────────────────────────── -->
+  <footer class="footer-section mt-5">
+    <div class="footer-top py-5">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Brand -->
+          <div class="col-lg-4 col-md-6">
+            <a class="navbar-brand fw-bold fs-4 mb-3 d-block" href="{{ url_for('main.home') }}">
+              <i class="bi bi-bag-heart-fill text-primary me-1"></i>
+              Watson<span class="text-primary">Mart</span>
+            </a>
+            <p class="text-muted small">Your premium destination for quality products. Shop smarter, live better with WatsonMart.</p>
+            <div class="social-links mt-3 d-flex gap-2">
+              <a href="#" class="social-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="social-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="social-btn" title="YouTube"><i class="bi bi-youtube"></i></a>
+              <a href="#" class="social-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-3 col-6">
+            <h6 class="footer-heading">Quick Links</h6>
+            <ul class="list-unstyled footer-links">
+              <li><a href="{{ url_for('main.home') }}">Home</a></li>
+              <li><a href="{{ url_for('main.products') }}">Products</a></li>
+              <li><a href="{{ url_for('main.about') }}">About Us</a></li>
+              <li><a href="{{ url_for('main.contact') }}">Contact</a></li>
+              <li><a href="{{ url_for('main.faq') }}">FAQ</a></li>
+            </ul>
+          </div>
+
+          <!-- Account -->
+          <div class="col-lg-2 col-md-3 col-6">
+            <h6 class="footer-heading">My Account</h6>
+            <ul class="list-unstyled footer-links">
+              <li><a href="{{ url_for('auth.register') }}">Register</a></li>
+              <li><a href="{{ url_for('auth.login') }}">Sign In</a></li>
+              <li><a href="{{ url_for('cart.view_cart') }}">Cart</a></li>
+              <li><a href="{{ url_for('main.wishlist') }}">Wishlist</a></li>
+              <li><a href="{{ url_for('main.my_orders') }}">Orders</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="col-lg-4 col-md-6">
+            <h6 class="footer-heading">Newsletter</h6>
+            <p class="text-muted small">Subscribe for exclusive deals and early access to new arrivals.</p>
+            <form action="{{ url_for('main.newsletter_subscribe') }}" method="POST">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="input-group">
+                <input type="email" name="email" class="form-control" placeholder="Enter your email">
+                <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i></button>
+              </div>
+            </form>
+            <div class="mt-3 d-flex gap-2 flex-wrap">
+              <span class="badge bg-light text-dark border"><i class="bi bi-shield-check text-success me-1"></i>Secure Payments</span>
+              <span class="badge bg-light text-dark border"><i class="bi bi-truck text-primary me-1"></i>Fast Delivery</span>
+              <span class="badge bg-light text-dark border"><i class="bi bi-arrow-return-left text-danger me-1"></i>Easy Returns</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom py-3">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start small text-muted">
+            &copy; {{ 2024 }} WatsonMart. All rights reserved.
+          </div>
+          <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+            <a href="{{ url_for('main.privacy_policy') }}" class="text-muted small me-3">Privacy Policy</a>
+            <a href="{{ url_for('main.terms') }}" class="text-muted small">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top btn btn-primary rounded-circle shadow" id="backToTop" title="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- ─── AI Chat Widget (Leo_Agent / IBM watsonx Orchestrate) ────────────── -->
+  <!-- Pass the agent name from the server so the JS can display it correctly -->
+  <script>
+    window.WATSONX_AGENT_NAME = {{ (config.get('WATSONX_AGENT_NAME') or 'Leo')|tojson }};
+  </script>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <!-- AI Chat Widget JS -->
+  <script src="{{ url_for('static', filename='js/chat-widget.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

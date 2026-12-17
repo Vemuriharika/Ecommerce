@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-3">{% include "dashboard/_sidebar.html" %}</div>
+    <div class="col-lg-9">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h4 class="fw-bold mb-4"><i class="bi bi-person-gear me-2 text-primary"></i>Edit Profile</h4>
+          <form action="{{ url_for('main.edit_profile') }}" method="POST" enctype="multipart/form-data" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="text-center mb-4">
+              {# user_avatar_url() reads current_user.avatar_url and resolves to a static URL #}
+              {% set _p_src = user_avatar_url() %}
+              {% set _p_def = url_for('static', filename='images/default-avatar.png') %}
+              <img src="{{ _p_src }}"
+                   onerror="this.onerror=null;this.src='{{ _p_def }}';"
+                   class="rounded-circle mb-2" width="80" height="80" id="avatarPreview"
+                   style="object-fit:cover;border:3px solid rgba(99,102,241,.35);box-shadow:0 2px 10px rgba(99,102,241,.2);">
+              <div>
+                <label class="btn btn-sm btn-outline-primary rounded-pill mt-1">
+                  <i class="bi bi-camera me-1"></i>Change Photo
+                  {{ form.avatar(class="d-none", id="avatarInput", accept="image/*", onchange="previewAvatar(this)") }}
+                </label>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">First Name</label>
+                {{ form.first_name(class="form-control" + (" is-invalid" if form.first_name.errors else "")) }}
+                {% for e in form.first_name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Last Name</label>
+                {{ form.last_name(class="form-control" + (" is-invalid" if form.last_name.errors else "")) }}
+                {% for e in form.last_name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Username</label>
+                {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else "")) }}
+                {% for e in form.username.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Phone</label>
+                {{ form.phone(class="form-control") }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold text-muted">Email (read-only)</label>
+                <input type="email" class="form-control bg-light" value="{{ current_user.email }}" readonly>
+              </div>
+            </div>
+            <div class="mt-4">
+              <button type="submit" class="btn btn-primary rounded-pill px-4">Save Changes</button>
+              <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary rounded-pill px-4 ms-2">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function previewAvatar(inp) {
+  if (inp.files && inp.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => document.getElementById('avatarPreview').src = e.target.result;
+    reader.readAsDataURL(inp.files[0]);
+  }
+}
+</script>
+{% endblock %}
