@@ -1,3 +1,5 @@
+# Ecommerce
+
 # Flask E-Commerce Store 🛍️
 
 A complete, production-ready, fully responsive E-Commerce website built with **Python Flask**.
@@ -5,6 +7,7 @@ A complete, production-ready, fully responsive E-Commerce website built with **P
 ## ✨ Features
 
 ### Frontend
+
 - **HTML5 / CSS3 / Bootstrap 5** — fully responsive for desktop, tablet, and mobile
 - **Modern UI** — premium design inspired by Amazon/Flipkart/Shopify with a unique identity
 - **Color palette** — Indigo (#6366f1) · Sky Blue · Emerald Green on white
@@ -15,6 +18,7 @@ A complete, production-ready, fully responsive E-Commerce website built with **P
 - **Bootstrap Icons** throughout
 
 ### Backend
+
 - **Python Flask** with Application Factory pattern
 - **Flask Blueprints** — `main`, `auth`, `cart`, `admin`
 - **Jinja2 templates** — reusable macros and partials
@@ -24,32 +28,36 @@ A complete, production-ready, fully responsive E-Commerce website built with **P
 - **Flask-Bcrypt** — secure password hashing
 
 ### Database Models
+
 - `User` · `Category` · `Product` · `ProductImage`
 - `Cart` · `CartItem` · `Order` · `OrderItem`
 - `Wishlist` · `Review` · `Coupon` · `Address`
 - `NewsletterSubscriber` · `ContactMessage`
 
 ### Pages & Features
-| Page | Features |
-|------|---------|
-| Home | Hero banner, featured products, bestsellers, new arrivals, categories, testimonials, newsletter CTA |
-| Products | Grid/list view, search, sort, filter by category/price/rating, pagination |
-| Product Detail | Image gallery, reviews, specs, related products, wishlist, add-to-cart |
-| Cart | AJAX qty update, remove, coupon codes, live totals |
-| Checkout | Saved address fill, payment method selection (Stripe/PayPal/Razorpay/COD) |
-| Auth | Register, Login, Logout, Forgot/Reset password, Email verification |
-| Dashboard | Orders, wishlist, addresses, profile, password change |
-| Admin | Dashboard stats, products, categories, orders, users, coupons, reviews, analytics |
-| Static Pages | About, Contact, FAQ, Privacy Policy, Terms & Conditions |
-| Errors | Custom 404, 403, 500 pages |
+
+| Page           | Features                                                                                            |
+| -------------- | --------------------------------------------------------------------------------------------------- |
+| Home           | Hero banner, featured products, bestsellers, new arrivals, categories, testimonials, newsletter CTA |
+| Products       | Grid/list view, search, sort, filter by category/price/rating, pagination                           |
+| Product Detail | Image gallery, reviews, specs, related products, wishlist, add-to-cart                              |
+| Cart           | AJAX qty update, remove, coupon codes, live totals                                                  |
+| Checkout       | Saved address fill, payment method selection (Stripe/PayPal/Razorpay/COD)                           |
+| Auth           | Register, Login, Logout, Forgot/Reset password, Email verification                                  |
+| Dashboard      | Orders, wishlist, addresses, profile, password change                                               |
+| Admin          | Dashboard stats, products, categories, orders, users, coupons, reviews, analytics                   |
+| Static Pages   | About, Contact, FAQ, Privacy Policy, Terms & Conditions                                             |
+| Errors         | Custom 404, 403, 500 pages                                                                          |
 
 ### Payments (Design Placeholders)
+
 - **Stripe** — credit/debit card element mount point
 - **PayPal** — PayPal button integration point
 - **Razorpay** — Razorpay checkout integration point
 - **Cash on Delivery** — no gateway required
 
 ### Security
+
 - CSRF protection on all forms (Flask-WTF)
 - Bcrypt password hashing
 - `X-Content-Type-Options`, `X-Frame-Options`, `X-XSS-Protection` headers
@@ -63,6 +71,7 @@ A complete, production-ready, fully responsive E-Commerce website built with **P
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - Python 3.10+
 - pip
 
@@ -94,10 +103,10 @@ Open your browser at **http://localhost:5000**
 
 ## 🔑 Default Credentials
 
-| Role | Email | Password |
-|------|-------|---------|
-| Admin | admin@watsonmart.com | Admin@123 |
-| Demo Customer | demo@watsonmart.com | Demo@1234 |
+| Role          | Email                | Password  |
+| ------------- | -------------------- | --------- |
+| Admin         | admin@watsonmart.com | Admin@123 |
+| Demo Customer | demo@watsonmart.com  | Demo@1234 |
 
 Admin Panel: **http://localhost:5000/admin/**
 
@@ -116,11 +125,13 @@ export DATABASE_URL="mysql+pymysql://user:password@localhost/watsonmart_db"
 ```
 
 Create the database first:
+
 ```sql
 CREATE DATABASE watsonmart_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 Then run migrations:
+
 ```bash
 flask db init
 flask db migrate -m "initial"
@@ -207,29 +218,29 @@ e-commerce_project/
 
 ## 🛒 Coupon Codes (from seeder)
 
-| Code | Type | Value | Min Order |
-|------|------|-------|-----------|
-| WELCOME10 | % | 10% | $0 |
-| SAVE20 | % | 20% | $50 |
-| FLAT15 | Fixed | $15 | $30 |
-| FREESHIP | % | 100% shipping | $0 (max $10) |
+| Code      | Type  | Value         | Min Order    |
+| --------- | ----- | ------------- | ------------ |
+| WELCOME10 | %     | 10%           | $0           |
+| SAVE20    | %     | 20%           | $50          |
+| FLAT15    | Fixed | $15           | $30          |
+| FREESHIP  | %     | 100% shipping | $0 (max $10) |
 
 ---
 
 ## 📝 Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Backend | Python 3.10+ / Flask 3.0 |
-| ORM | SQLAlchemy / Flask-SQLAlchemy |
-| Migrations | Flask-Migrate / Alembic |
-| Auth | Flask-Login + Flask-Bcrypt |
-| Forms | Flask-WTF + WTForms |
-| Templates | Jinja2 |
-| Database | SQLite (dev) / MySQL (prod) |
-| Frontend | Bootstrap 5 + Bootstrap Icons |
-| Fonts | Poppins + Inter (Google Fonts) |
-| JavaScript | Vanilla ES2020 |
+| Layer      | Technology                     |
+| ---------- | ------------------------------ |
+| Backend    | Python 3.10+ / Flask 3.0       |
+| ORM        | SQLAlchemy / Flask-SQLAlchemy  |
+| Migrations | Flask-Migrate / Alembic        |
+| Auth       | Flask-Login + Flask-Bcrypt     |
+| Forms      | Flask-WTF + WTForms            |
+| Templates  | Jinja2                         |
+| Database   | SQLite (dev) / MySQL (prod)    |
+| Frontend   | Bootstrap 5 + Bootstrap Icons  |
+| Fonts      | Poppins + Inter (Google Fonts) |
+| JavaScript | Vanilla ES2020                 |
 
 ---
 
@@ -250,4 +261,4 @@ MIT License — free to use and modify for personal and commercial projects.
 
 ---
 
-*Built with Python Flask — WatsonMart © 2024*
+_Built with Python Flask — WatsonMart © 2024_
