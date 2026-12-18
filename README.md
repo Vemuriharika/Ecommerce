@@ -1,5 +1,3 @@
-# Ecommerce
-
 # Flask E-Commerce Store 🛍️
 
 A complete, production-ready, fully responsive E-Commerce website built with **Python Flask**.
@@ -255,10 +253,3 @@ The project follows **MVC architecture** using Flask Blueprints:
 
 ---
 
-## 📜 License
-
-MIT License — free to use and modify for personal and commercial projects.
-
----
-
-_Built with Python Flask — WatsonMart © 2024_
